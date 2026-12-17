@@ -2,11 +2,18 @@
 
 **English**　 | 　[简体中文](README.zh-CN.md)　 | 　[Русский](README.ru.md)
 
+<img src="assets/banner-en.svg" alt="Exam Device Check — camera, microphone dBFS, keyboard, pointer, speaker and network" width="100%">
+
 # Exam Device Check
 
 **A calm, independent preflight check for online-exam equipment.**
 
 <code>MIT License</code>　 <code>Single HTML file</code>　 <code>Zero dependencies</code>　 <code>No telemetry</code>
+
+<p>
+  <a href="https://github.com/Emptydesire/urfu-exam-device-check/releases/latest/download/ExamDeviceCheck.seb"><img src="assets/download-en.svg" alt="Download ExamDeviceCheck.seb" height="56"></a>
+  &nbsp; <a href="https://emptydesire.github.io/urfu-exam-device-check/"><img src="assets/open-en.svg" alt="Open the online device check" height="56"></a>
+</p>
 
 [Overview](#overview) · [Checks](#checks) · [Privacy](#privacy) · [Quick start](#quick-start) · [SEB guide](#seb) · [Contributing](#contributing) · [Donations](#support)
 
@@ -23,7 +30,7 @@
 
 Online exams tend to fail for ordinary reasons: the camera is blocked by a privacy setting, the selected microphone is muted, the browser can hear the microphone but the user cannot hear the speaker, the network is behind a captive portal, or a keyboard layout types the wrong characters. **Exam Device Check** puts those checks on one page so they can be completed before exam day instead of being discovered while the clock is running.
 
-The application is deliberately small. The complete interface, styling, diagnostic logic, and Chinese–English–Russian translations live in one readable <code>index.html</code> file. There is no framework, package manager, build pipeline, CDN, remote font, analytics library, or account system. Python is optional and is used only to serve the file on a loopback address so that Safe Exam Browser can open it at a stable HTTPS-style local secure context.
+The application is deliberately small. The complete interface, styling, diagnostic logic, and Chinese–English–Russian translations live in one readable <code>index.html</code> file. There is no framework, package manager, build pipeline, CDN, remote font, analytics library, or account system. The hosted check runs directly from GitHub Pages, so candidates can simply download the config and open it. Python remains optional as a loopback preview server for development and offline use.
 
 The diagnostic separates **automatic checks** (environment, camera, microphone, exam-portal reachability) from **interactive checks** (keyboard, mouse/trackpad, speaker). A green automatic result means the browser received real data from that subsystem. A complete green result requires the user to finish the three interactive tests as well.
 
@@ -88,58 +95,54 @@ There are no third-party scripts, fonts, images, pixels, cookies, or telemetry s
 
 ## Quick start
 
-### Option A — recommended: loopback server
+### Option A — recommended for SEB: download and open the config
 
-Requirements: Python 3.9 or newer. No third-party packages are needed.
+1. Click **Download SEB config** above, or use the direct asset link: [ExamDeviceCheck.seb](https://github.com/Emptydesire/urfu-exam-device-check/releases/latest/download/ExamDeviceCheck.seb).
+2. Save the small <code>.seb</code> file. No Python server or manual configuration is required.
+3. Double-click the downloaded <code>ExamDeviceCheck.seb</code>. Safe Exam Browser launches and automatically opens the hosted HTTPS check at <https://emptydesire.github.io/urfu-exam-device-check/>.
+4. The profile already enables camera and microphone capture for the hosted web application. On the first run, macOS may still show its own security prompt; choose **Allow** once for Safe Exam Browser. A downloaded configuration cannot silently change macOS privacy permissions — that confirmation is enforced by the operating system.
+5. Speak, type the short phrase, click and scroll in the pointer pad, and confirm the test tone.
 
-1. Clone the repository:
+An internet connection is needed for the hosted page and the UrFU portal latency probe. If your system asks which application should open a <code>.seb</code> file, select Safe Exam Browser, or drag the downloaded file onto the Safe Exam Browser application.
+
+### Option B — open the hosted page in a normal browser
+
+Open <https://emptydesire.github.io/urfu-exam-device-check/> directly in a current desktop browser. Allow camera and microphone access when prompted, then complete the same checks. The page and its three-language dictionary are served from this repository's GitHub Pages site.
+
+### Option C — optional local server for development or offline use
+
+Requirements: Python 3.9 or newer. No third-party packages are needed. This route is useful when editing the page, testing a fork, or previewing without the hosted site.
 
 ~~~bash
 git clone https://github.com/Emptydesire/urfu-exam-device-check.git
 cd urfu-exam-device-check
-~~~
-
-2. Start the local server:
-
-~~~bash
 python3 server.py
 ~~~
 
-On Windows, <code>py server.py</code> is usually equivalent. The server listens on <code>127.0.0.1:8765</code> by default.
-
-3. Open <http://localhost:8765/> in a current desktop browser.
-4. Allow camera and microphone access when asked.
-5. Complete the keyboard, pointer and speaker tests.
-6. Review any red or amber item and run **Check again** after changing a setting.
-
-The server binds only to loopback by default. It never exposes the page to the local network unless you explicitly override <code>--host</code>. Press <code>Ctrl+C</code> to stop it.
-
-### Option B — open the file directly
-
-Open <code>index.html</code> in a modern desktop browser. The file is fully standalone. The loopback server is still recommended because it provides a predictable local origin for camera/microphone permissions and matches the bundled SEB example.
+On Windows, <code>py server.py</code> is usually equivalent. Open <http://localhost:8765/>. The server listens only on <code>127.0.0.1:8765</code> by default, never exposes the page to the local network unless <code>--host</code> is explicitly overridden, and stops with <code>Ctrl+C</code>. The standalone <code>index.html</code> can also be opened directly from disk.
 
 <a id="seb"></a>
 
 ## Running inside Safe Exam Browser
 
-The official UrFU-style SEB quiz check is useful for validating a Moodle configuration, but it does not necessarily call the camera or microphone. This project exists to exercise those hardware paths separately.
+The official UrFU-style SEB quiz check is useful for validating a Moodle configuration, but it does not necessarily call the camera or microphone. This project exercises those hardware paths separately.
 
-### macOS with the bundled example
+### One-click candidate workflow
 
-1. Start <code>python3 server.py</code> in a terminal and leave it running.
-2. Open <code>seb-config.example.seb</code> with Safe Exam Browser.
-3. If macOS asks whether SEB may use the camera or microphone, choose **Allow**. You can verify the switches later in **System Settings → Privacy & Security → Camera / Microphone**.
-4. Speak normally. Confirm that the dBFS number, bar and peak move and that the microphone check turns green.
-5. Finish the keyboard, pointer and speaker tests.
+1. Download [ExamDeviceCheck.seb](https://github.com/Emptydesire/urfu-exam-device-check/releases/latest/download/ExamDeviceCheck.seb).
+2. Double-click the downloaded file. SEB opens the hosted check automatically.
+3. On the first run only, allow SEB in the macOS camera and microphone privacy prompts if they appear. These switches can later be reviewed in **System Settings → Privacy & Security → Camera / Microphone**.
+4. Speak normally until the microphone check turns green. Confirm that the dBFS reading, bar and peak move.
+5. Complete the keyboard, pointer and speaker tests.
 
-### What the example configuration does
+### What <code>ExamDeviceCheck.seb</code> does
 
-<code>seb-config.example.seb</code> is a deliberately permissive **local diagnostic profile**. It sets the start URL to <code>http://localhost:8765/</code>, enables browser camera and microphone capture, uses classic kiosk mode, keeps reload and normal quitting available, and disables accessibility-app detection so local testing tools can continue to run.
+This is a deliberately permissive **diagnostic profile**. It sets <code>startURL</code> to the project's GitHub Pages address, enables browser camera and microphone capture, uses classic kiosk mode, keeps reload and normal quitting available, and disables accessibility-app detection so local testing tools can continue to run. Camera and microphone are the only media permissions enabled; screen capture is not enabled by this profile.
 
 > [!WARNING]
-> The example is not a hardened exam configuration. It has no URL filter, no quit password, and no remote-proctoring controls. Never use it to administer an assessed or proctored exam. For institutional use, create a configuration under your own security policy and point it at the exact origin you control.
+> The downloaded profile is not a hardened exam configuration. It has no URL filter, no quit password, and no remote-proctoring controls. Never use it to administer an assessed or proctored exam. For institutional use, create a configuration under your own security policy and point it at the exact origin you control.
 
-If you change the port, update <code>startURL</code> in a private copy of the SEB configuration. Do not use an absolute path belonging to another person or another computer.
+For local development, make a private copy and replace <code>startURL</code> with your own hosted or loopback address. Do not publish an absolute path from another person's computer.
 
 <a id="decibels"></a>
 
@@ -207,7 +210,7 @@ VPNs, proxy rules, captive portals, private DNS and firewall policies may block 
 
 ### SEB opens the page but cannot see the server
 
-Confirm <code>server.py</code> is still running, open <http://localhost:8765/> in an ordinary browser on the same computer, and make sure the SEB config starts at the same host and port.
+Option C requires <code>server.py</code> to be running: confirm that <http://localhost:8765/> opens in an ordinary browser on the same computer and that your private local SEB config uses that host and port. The published <code>ExamDeviceCheck.seb</code> intentionally opens the hosted GitHub Pages site and does not need a local server.
 
 <a id="structure"></a>
 
@@ -217,7 +220,8 @@ Confirm <code>server.py</code> is still running, open <http://localhost:8765/> i
 urfu-exam-device-check/
 ├── index.html                 complete application and embedded i18n dictionary
 ├── server.py                  optional loopback-only static server
-├── seb-config.example.seb     permissive local diagnostic SEB profile
+├── ExamDeviceCheck.seb        hosted diagnostic profile for one-click SEB launch
+├── assets/                    localized SVG banners and download buttons
 ├── README.md                  English documentation
 ├── README.zh-CN.md            Simplified Chinese documentation
 ├── README.ru.md               Russian documentation

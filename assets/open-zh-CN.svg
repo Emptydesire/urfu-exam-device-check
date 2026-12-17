@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="225" height="56" viewBox="0 0 225 56" role="img" aria-label="在线打开自检">
+<rect x="1" y="1" width="223" height="54" rx="17" fill="#fffefa" stroke="#9abdb4" stroke-width="1.5"/>
+<circle cx="29" cy="28" r="17" fill="#e4f1ed"/>
+<g transform="translate(29 27)" fill="none" stroke="#126d63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M -10 0 H 10 M 3 -7 L 10 0 L 3 7"/></g>
+<text x="58" y="34" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Segoe UI,Arial,sans-serif" font-size="16" font-weight="680" fill="#0d514a">在线打开自检</text>
+</svg>

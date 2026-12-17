@@ -47,6 +47,6 @@
 	<key>showTime</key>
 	<true/>
 	<key>startURL</key>
-	<string>http://localhost:8765/</string>
+	<string>https://emptydesire.github.io/urfu-exam-device-check/</string>
 </dict>
 </plist>

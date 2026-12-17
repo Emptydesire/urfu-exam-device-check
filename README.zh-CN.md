@@ -2,11 +2,18 @@
 
 [English](README.md)　 | 　**简体中文**　 | 　[Русский](README.ru.md)
 
+<img src="assets/banner-zh-CN.svg" alt="考前设备自检 — 摄像头、麦克风分贝、键盘、指针、扬声器与网络" width="100%">
+
 # 考前设备自检
 
 **为线上考试准备的一套克制、独立、看得懂的设备预检工具。**
 
 <code>MIT License</code>　 <code>单个 HTML 文件</code>　 <code>零第三方依赖</code>　 <code>无遥测</code>
+
+<p>
+  <a href="https://github.com/Emptydesire/urfu-exam-device-check/releases/latest/download/ExamDeviceCheck.seb"><img src="assets/download-zh-CN.svg" alt="下载 ExamDeviceCheck.seb" height="56"></a>
+  &nbsp; <a href="https://emptydesire.github.io/urfu-exam-device-check/"><img src="assets/open-zh-CN.svg" alt="在线打开设备自检" height="56"></a>
+</p>
 
 [项目简介](#overview) · [检测内容](#checks) · [隐私设计](#privacy) · [快速开始](#quick-start) · [SEB 指南](#seb) · [参与维护](#contributing) · [自愿捐赠](#support)
 
@@ -23,7 +30,7 @@
 
 线上考试真正常见的故障往往很普通：摄像头被隐私设置拦住，系统选中的麦克风处于静音，浏览器能录到声音但扬声器没有声音，网络卡在认证门户，或者键盘布局打出了错误字符。**考前设备自检**把这些检查集中在一个页面里，让你在考试前发现问题，而不是在计时开始后才发现设备不可用。
 
-这个项目刻意保持小而透明。全部界面、样式、检测逻辑和中英俄三语词典都写在同一个可读的 <code>index.html</code> 中。没有框架、包管理器、构建流程、CDN、远程字体、统计 SDK 或账号系统。Python 只用于可选的本地回环服务器：它为 SEB 或普通浏览器提供稳定的本机来源，便于管理摄像头和麦克风权限。
+这个项目刻意保持小而透明。全部界面、样式、检测逻辑和中英俄三语词典都写在同一个可读的 <code>index.html</code> 中。没有框架、包管理器、构建流程、CDN、远程字体、统计 SDK 或账号系统。在线自检直接托管在 GitHub Pages，考生下载配置后双击即可使用；Python 仅作为开发、离线预览用的可选本地回环服务器。
 
 检测分为两类：**自动检查**包括系统环境、摄像头、麦克风和考试入口连通性；**交互检查**包括键盘、鼠标／触控板和扬声器。自动项变绿表示浏览器确实收到了来自该子系统的数据；要让右上角进度达到 7/7，还需要本人完成三项交互测试。
 
@@ -88,58 +95,54 @@
 
 ## 快速开始
 
-### 方式一：本地回环服务器（推荐）
+### 方式一：下载配置后直接打开（推荐）
 
-要求 Python 3.9 或更新版本，不需要安装任何第三方包。
+1. 点击页面顶部的 **“下载 SEB 配置文件”**，或直接下载发布附件：[ExamDeviceCheck.seb](https://github.com/Emptydesire/urfu-exam-device-check/releases/latest/download/ExamDeviceCheck.seb)。
+2. 保存这个很小的 <code>.seb</code> 文件，不需要运行 Python，也不需要手动填写地址或参数。
+3. 双击刚下载的 <code>ExamDeviceCheck.seb</code>。Safe Exam Browser 会自动启动，并打开托管在 GitHub Pages 的 HTTPS 自检页面：<https://emptydesire.github.io/urfu-exam-device-check/>。
+4. 配置已经为网页开启摄像头和麦克风捕获。首次运行时，macOS 仍可能显示系统自己的安全确认，请为 Safe Exam Browser 点击一次“允许”。下载的配置文件不能绕过操作系统的隐私授权，这是 macOS 的安全边界。
+5. 对着麦克风说话，输入页面短句，在指针测试区点击并滚动，再确认能否听到提示音。
 
-1. 克隆仓库：
+在线页面和 UrFU 考试入口测速需要互联网连接。如果系统询问用什么程序打开 <code>.seb</code>，请选择 Safe Exam Browser；也可以把下载的配置文件拖到 Safe Exam Browser 应用图标上。
+
+### 方式二：在普通浏览器中打开在线页面
+
+直接在现代桌面浏览器中访问 <https://emptydesire.github.io/urfu-exam-device-check/>，按提示允许摄像头和麦克风，再完成同样的检测。页面与三语词典直接由本仓库的 GitHub Pages 站点提供。
+
+### 方式三：可选的本地服务器（开发或离线预览）
+
+要求 Python 3.9 或更新版本，不需要第三方包。此方式主要用于修改页面、测试分支或不想访问在线站点时本地预览。
 
 ~~~bash
 git clone https://github.com/Emptydesire/urfu-exam-device-check.git
 cd urfu-exam-device-check
-~~~
-
-2. 启动本地服务器：
-
-~~~bash
 python3 server.py
 ~~~
 
-Windows 上通常可用 <code>py server.py</code>。服务器默认只监听 <code>127.0.0.1:8765</code>。
-
-3. 在当前版本的桌面浏览器中打开 <http://localhost:8765/>。
-4. 浏览器询问时，允许使用摄像头和麦克风。
-5. 按页面提示完成键盘、鼠标／触控板和扬声器三项交互测试。
-6. 如果某项仍为红色或琥珀色，按提示调整设置，再点击右上角“重新检测”。
-
-服务器默认只绑定回环地址，不会暴露到局域网，除非你主动修改 <code>--host</code>。按 <code>Ctrl+C</code> 停止。
-
-### 方式二：直接打开文件
-
-也可以直接用现代桌面浏览器打开 <code>index.html</code>，它本身就是完整应用。仍推荐使用本地服务器，因为固定来源更便于浏览器记住媒体权限，也与仓库里的 SEB 示例配置一致。
+Windows 上通常可用 <code>py server.py</code>。然后打开 <http://localhost:8765/>。服务器默认只监听 <code>127.0.0.1:8765</code>，除非明确修改 <code>--host</code>，否则不会暴露到局域网；按 <code>Ctrl+C</code> 停止。也可以直接用浏览器打开单文件 <code>index.html</code>。
 
 <a id="seb"></a>
 
 ## 在 Safe Exam Browser 中运行
 
-学校官方 SEB 配置测试通常用来确认浏览器版本、配置键和 Moodle 测验限制，它不一定真的访问摄像头或麦克风。本项目就是为单独验证这些硬件路径而准备的。
+学校官方 SEB 配置测试主要用于确认浏览器版本、配置键和 Moodle 限制，它不一定会真正访问摄像头或麦克风。本项目专门用于单独验证这些硬件路径。
 
-### macOS 使用仓库示例
+### 考生的一键使用流程
 
-1. 在终端运行 <code>python3 server.py</code>，保持终端窗口运行。
-2. 用 Safe Exam Browser 打开 <code>seb-config.example.seb</code>。
-3. 如果 macOS 询问 SEB 是否可以使用摄像头或麦克风，请选择“允许”。之后可在 **系统设置 → 隐私与安全性 → 摄像头／麦克风** 中核对开关。
-4. 对着麦克风自然说话，确认 dBFS 数值、色条和峰值随声音变化，麦克风徽章变为已通过。
+1. 下载 [ExamDeviceCheck.seb](https://github.com/Emptydesire/urfu-exam-device-check/releases/latest/download/ExamDeviceCheck.seb)。
+2. 双击下载的文件，SEB 会自动打开在线自检。
+3. 只有首次运行时，如果 macOS 弹出摄像头或麦克风隐私提示，才需要给 SEB 点“允许”。之后可以在 **系统设置 → 隐私与安全性 → 摄像头／麦克风** 核对开关。
+4. 正常说话，直至麦克风项通过；确认 dBFS 数值、色条和峰值随声音变化。
 5. 完成键盘、指针设备和扬声器测试。
 
-### 示例配置到底改了什么
+### <code>ExamDeviceCheck.seb</code> 做了什么
 
-<code>seb-config.example.seb</code> 是故意放宽限制的**本地诊断配置**：起始地址为 <code>http://localhost:8765/</code>，允许网页调用摄像头和麦克风，使用经典锁定模式，保留刷新与正常退出，并关闭“检测无障碍权限应用”的自动终止行为，使本地自动化测试可以继续运行。
+这是有意放宽限制的**诊断配置**：它把 <code>startURL</code> 指向本项目的 GitHub Pages 地址，允许网页调用摄像头和麦克风，采用经典锁定模式，保留刷新和正常退出，并关闭无障碍应用自动检测，方便本地测试继续运行。此配置只开启摄像头与麦克风，没有开启屏幕捕获。
 
 > [!WARNING]
-> 这个示例不是加固过的正式考试配置：没有网址过滤，没有退出密码，也没有远程监考控制。不要拿它组织正式评分或监考考试。学校或机构如需使用，请按照自己的安全政策生成配置，并把地址限定在你们控制的准确来源。
+> 下载的配置不是加固后的正式考试配置：没有 URL 过滤、退出密码或远程监考控制。不要用它组织正式评分或监考考试。学校或机构应按自己的安全政策生成配置，并只指向你们控制的确切来源。
 
-如果修改端口，请在自己的私有配置副本里同步修改 <code>startURL</code>。不要把属于别人或另一台电脑的绝对路径写进公开配置。
+本地开发时，请复制配置文件并把 <code>startURL</code> 改成你自己的托管地址或回环地址，不要把其他电脑的绝对路径公开发布。
 
 <a id="decibels"></a>
 
@@ -207,7 +210,7 @@ VPN、代理规则、认证门户、私有 DNS 和防火墙策略都可能拦截
 
 ### SEB 能打开，但看不到本地服务器
 
-确认 <code>server.py</code> 仍在运行；先用同一台电脑的普通浏览器打开 <http://localhost:8765/>；再确认 SEB 配置里的主机名和端口完全一致。
+只有使用“方式三”的本地服务器时才需要 <code>server.py</code> 保持运行：先用同一台电脑的普通浏览器确认 <http://localhost:8765/> 能打开，再检查你私有的本地 SEB 配置是否使用同一主机和端口。公开下载的 <code>ExamDeviceCheck.seb</code> 有意指向 GitHub Pages 在线页面，不需要启动本地服务器。
 
 <a id="structure"></a>
 
@@ -217,7 +220,8 @@ VPN、代理规则、认证门户、私有 DNS 和防火墙策略都可能拦截
 urfu-exam-device-check/
 ├── index.html                 完整应用与内嵌三语词典
 ├── server.py                  可选的仅本机静态服务器
-├── seb-config.example.seb     受限较少的本地 SEB 诊断配置
+├── ExamDeviceCheck.seb        一键启动 SEB 的在线诊断配置
+├── assets/                    三语 SVG 横幅与下载按钮
 ├── README.md                  English documentation
 ├── README.zh-CN.md            简体中文完整文档
 ├── README.ru.md               Русская документация
