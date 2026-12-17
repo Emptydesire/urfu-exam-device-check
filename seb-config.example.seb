@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>URLFilterEnable</key>
+	<false/>
+	<key>URLFilterEnableContentFilter</key>
+	<false/>
+	<key>URLFilterRules</key>
+	<array/>
+	<key>allowPreferencesWindow</key>
+	<false/>
+	<key>allowQuit</key>
+	<true/>
+	<key>allowSpellCheck</key>
+	<false/>
+	<key>allowWlan</key>
+	<false/>
+	<key>audioControlEnabled</key>
+	<true/>
+	<key>audioMute</key>
+	<false/>
+	<key>browserMediaCaptureCamera</key>
+	<true/>
+	<key>browserMediaCaptureMicrophone</key>
+	<true/>
+	<key>browserWindowAllowReload</key>
+	<true/>
+	<key>browserWindowWebView</key>
+	<integer>3</integer>
+	<key>detectAccessibilityApps</key>
+	<false/>
+	<key>examSessionClearCookiesOnStart</key>
+	<false/>
+	<key>lockdownModePolicy</key>
+	<integer>1</integer>
+	<key>quitURLConfirm</key>
+	<true/>
+	<key>sendBrowserExamKey</key>
+	<true/>
+	<key>showInputLanguage</key>
+	<true/>
+	<key>showReloadButton</key>
+	<true/>
+	<key>showTaskBar</key>
+	<true/>
+	<key>showTime</key>
+	<true/>
+	<key>startURL</key>
+	<string>http://localhost:8765/</string>
+</dict>
+</plist>

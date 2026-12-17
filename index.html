@@ -1,0 +1,2356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>考前设备自检</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3f1eb;
+      --paper-deep: #ebe8df;
+      --surface: #fffefa;
+      --surface-soft: #f8f6f0;
+      --ink: #1d2725;
+      --ink-soft: #46524f;
+      --muted: #7b8581;
+      --faint: #a3aaa6;
+      --line: #e2ded4;
+      --line-soft: #eeebe3;
+      --teal: #126d63;
+      --teal-deep: #0d514a;
+      --teal-soft: #e4f1ed;
+      --green: #187657;
+      --green-soft: #e4f2ea;
+      --amber: #a86517;
+      --amber-soft: #fff2dc;
+      --red: #ae4444;
+      --red-soft: #fbeaea;
+      --blue: #3d6487;
+      --blue-soft: #eaf1f6;
+      --shadow: 0 12px 34px rgba(48, 45, 34, .055), 0 2px 5px rgba(48, 45, 34, .025);
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--sans);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    html { background: var(--paper); }
+    body {
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 55% 45% at 7% -9%, rgba(255, 255, 255, .9), transparent 68%),
+        radial-gradient(ellipse 48% 45% at 98% 2%, rgba(224, 236, 230, .55), transparent 70%),
+        var(--paper);
+      color: var(--ink);
+    }
+
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    svg { display: block; }
+
+    .page {
+      width: 100%;
+      max-width: 1500px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 25px 40px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      animation: rise .48s cubic-bezier(.22, .72, .24, 1) both;
+    }
+
+    .branding { min-width: 0; }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+      color: var(--teal);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 21px;
+      height: 1px;
+      background: var(--teal);
+      opacity: .62;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(32px, 2.8vw, 41px);
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+    }
+
+    .subtitle {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 0 0 auto;
+    }
+
+    .language-switch {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 42px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255, 254, 250, .68);
+    }
+
+    .language-switch button {
+      display: grid;
+      place-items: center;
+      min-width: 38px;
+      height: 34px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 680;
+      letter-spacing: .015em;
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .language-switch button:hover { color: var(--ink); background: rgba(29, 39, 37, .045); }
+    .language-switch button.is-active {
+      background: var(--ink);
+      color: #fffefa;
+      box-shadow: 0 3px 8px rgba(29, 39, 37, .16);
+    }
+    .language-switch button:focus-visible { outline: 2px solid #78b5aa; outline-offset: 2px; }
+
+    .overall {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 59px;
+      padding: 7px 18px 7px 8px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: rgba(255, 254, 250, .88);
+      box-shadow: 0 4px 18px rgba(48, 45, 34, .035);
+      transition: border-color .25s ease, background .25s ease;
+    }
+
+    .progress-ring {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 auto;
+    }
+
+    .progress-ring svg {
+      position: absolute;
+      inset: 0;
+      width: 43px;
+      height: 43px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track, .ring-value { fill: none; stroke-width: 3.3; }
+    .ring-track { stroke: #e9e6dd; }
+    .ring-value {
+      stroke: var(--teal);
+      stroke-linecap: round;
+      stroke-dasharray: 106.82;
+      stroke-dashoffset: 106.82;
+      transition: stroke-dashoffset .45s cubic-bezier(.2, .75, .25, 1), stroke .25s ease;
+    }
+
+    #ringNumber {
+      position: relative;
+      z-index: 1;
+      color: var(--teal-deep);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 750;
+    }
+
+    .overall-copy small {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 550;
+    }
+
+    .overall-copy strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .overall.is-ok { border-color: #cfe2d8; background: #f8fcfa; }
+    .overall.is-ok .ring-value { stroke: var(--green); }
+    .overall.is-ok #ringNumber { color: var(--green); }
+    .overall.is-bad { border-color: #edcfcf; background: #fffafa; }
+    .overall.is-bad .ring-value { stroke: var(--red); }
+    .overall.is-bad #ringNumber { color: var(--red); }
+
+    .reset-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 254, 250, .7);
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .18s ease;
+    }
+
+    .reset-button svg { width: 15px; height: 15px; }
+    .reset-button:hover { background: var(--surface); border-color: #d3cfc4; }
+    .reset-button:active { transform: scale(.97); }
+    .reset-button.is-busy svg { animation: spin .85s linear infinite; }
+
+    /* Check strip */
+    .check-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 41px;
+      padding: 4px;
+      border: 1px solid rgba(222, 219, 210, .9);
+      border-radius: 14px;
+      background: rgba(255, 254, 250, .58);
+      animation: rise .48s .04s cubic-bezier(.22, .72, .24, 1) both;
+    }
+
+    .check-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 570;
+      white-space: nowrap;
+      transition: color .25s ease, background .25s ease;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border: 1.5px solid #b6bbb7;
+      border-radius: 50%;
+      background: transparent;
+      transition: all .25s ease;
+    }
+
+    .check-chip.is-checking .chip-dot { border-color: #cc9a50; animation: breathe 1.3s ease-in-out infinite; }
+    .check-chip.is-pending { color: var(--ink-soft); }
+    .check-chip.is-pending .chip-dot { border-color: #c4964f; background: #fff6e7; }
+    .check-chip.is-ok { color: var(--teal-deep); background: var(--teal-soft); }
+    .check-chip.is-ok .chip-dot { border-color: var(--green); background: var(--green); box-shadow: inset 0 0 0 1.5px var(--teal-soft); }
+    .check-chip.is-bad { color: var(--red); background: var(--red-soft); }
+    .check-chip.is-bad .chip-dot { border-color: var(--red); background: var(--red); }
+
+    /* Grid and cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      flex: 1 1 auto;
+      align-content: start;
+    }
+
+    .card {
+      position: relative;
+      min-width: 0;
+      padding: 21px 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 254, 250, .94);
+      box-shadow: var(--shadow);
+      animation: rise .52s cubic-bezier(.22, .72, .24, 1) both;
+    }
+
+    .camera-card { grid-column: span 5; min-height: 430px; animation-delay: .07s; }
+    .audio-card { grid-column: span 4; min-height: 430px; animation-delay: .11s; }
+    .system-card { grid-column: span 3; min-height: 430px; animation-delay: .15s; }
+    .keyboard-card { grid-column: span 6; min-height: 294px; animation-delay: .19s; }
+    .pointer-card { grid-column: span 3; min-height: 294px; animation-delay: .23s; }
+    .network-card { grid-column: span 3; min-height: 294px; animation-delay: .27s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes breathe { 50% { opacity: .38; } }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .title-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border-radius: 11px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .title-icon svg { width: 18px; height: 18px; }
+    .title-icon.blue { background: var(--blue-soft); color: var(--blue); }
+    .title-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .title-icon.neutral { background: #efede6; color: #56615e; }
+
+    .card-title small {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--faint);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .card-title h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 660;
+      letter-spacing: -.018em;
+      line-height: 1.25;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 25px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: #f0eee7;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 630;
+      white-space: nowrap;
+      transition: all .25s ease;
+    }
+
+    .pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .75;
+    }
+
+    .pill.is-checking { color: var(--amber); background: var(--amber-soft); }
+    .pill.is-checking::before { animation: breathe 1.25s ease-in-out infinite; }
+    .pill.is-pending { color: var(--amber); background: var(--amber-soft); }
+    .pill.is-ok { color: var(--green); background: var(--green-soft); }
+    .pill.is-bad { color: var(--red); background: var(--red-soft); }
+
+    /* Camera */
+    .camera-card { display: flex; flex-direction: column; }
+    .camera-view {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 232px;
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      background: #edf1ed;
+      isolation: isolate;
+    }
+
+    .camera-empty {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, .88), transparent 47%),
+        #edf1ed;
+      transition: opacity .45s ease;
+    }
+
+    .empty-inner { display: grid; justify-items: center; gap: 10px; color: #87958e; }
+    .empty-inner svg { width: 39px; height: 39px; opacity: .66; }
+    .empty-inner span { font-size: 11.5px; font-weight: 550; letter-spacing: .04em; }
+
+    #cameraPreview {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #dfe5e0;
+      opacity: 0;
+      transform: scaleX(-1);
+      transition: opacity .5s ease;
+    }
+
+    .camera-view.is-live #cameraPreview { opacity: 1; }
+    .camera-view.is-live .camera-empty { opacity: 0; }
+    .camera-view.is-error .camera-empty { display: none; }
+
+    .camera-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(14, 25, 22, .22), transparent 24%, transparent 68%, rgba(12, 24, 21, .68));
+      opacity: 0;
+      transition: opacity .45s ease;
+    }
+
+    .camera-view.is-live .camera-shade { opacity: 1; }
+
+    .camera-live-tag {
+      position: absolute;
+      z-index: 3;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 25px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .9);
+      color: var(--teal-deep);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: all .35s ease;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .camera-live-tag i { width: 6px; height: 6px; border-radius: 50%; background: #1e9b72; }
+    .camera-view.is-live .camera-live-tag { opacity: 1; transform: none; }
+
+    .camera-caption {
+      position: absolute;
+      z-index: 3;
+      right: 14px;
+      bottom: 12px;
+      left: 14px;
+      display: none;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      color: #fff;
+    }
+
+    .camera-view.is-live .camera-caption { display: flex; }
+    .camera-caption span:first-child { overflow: hidden; font-size: 12px; font-weight: 620; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+    .camera-caption span:last-child { flex: 0 0 auto; padding: 4px 7px; border: 1px solid rgba(255, 255, 255, .23); border-radius: 7px; background: rgba(16, 29, 26, .4); font-size: 10px; font-variant-numeric: tabular-nums; font-weight: 650; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+
+    .camera-error-box {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: #fcf1ef;
+      color: var(--red);
+      text-align: center;
+    }
+
+    .camera-view.is-error .camera-error-box { display: grid; }
+    .camera-error-box svg { width: 31px; height: 31px; margin: 0 auto 9px; }
+    .camera-error-box strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .camera-error-box span { display: block; max-width: 420px; color: #8d6562; font-size: 11.5px; line-height: 1.55; }
+
+    .camera-stats {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 0;
+      margin-top: 13px;
+      flex: 0 0 auto;
+    }
+
+    .camera-stat { padding: 0 13px; border-left: 1px solid var(--line-soft); min-width: 0; }
+    .camera-stat:first-child { padding-left: 1px; border-left: 0; }
+    .camera-stat small { display: block; margin-bottom: 2px; color: var(--faint); font-size: 9.5px; font-weight: 600; letter-spacing: .03em; }
+    .camera-stat strong { display: block; overflow: hidden; color: var(--ink-soft); font-size: 13.5px; font-variant-numeric: tabular-nums; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .camera-stat strong em { margin-left: 3px; color: var(--muted); font-size: 9px; font-style: normal; font-weight: 600; }
+    .camera-stat.is-ok strong { color: var(--teal-deep); }
+
+    /* Audio + decibels */
+    .audio-card { display: flex; flex-direction: column; }
+    .db-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: -1px;
+    }
+
+    .db-reading {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: .92;
+    }
+
+    #dbValue {
+      display: inline-block;
+      min-width: 139px;
+      font-size: 55px;
+      font-weight: 560;
+      letter-spacing: -.06em;
+      transition: color .25s ease;
+    }
+
+    .audio-card.is-heard #dbValue { color: var(--teal-deep); }
+    .db-unit { color: var(--muted); font-size: 13px; font-weight: 650; letter-spacing: .02em; }
+    .db-caption { margin-top: 5px; color: var(--muted); font-size: 10.5px; }
+
+    .peak-box {
+      min-width: 90px;
+      margin-bottom: 1px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-soft);
+      border-radius: 11px;
+      background: var(--surface-soft);
+      text-align: right;
+    }
+
+    .peak-box small { display: block; color: var(--muted); font-size: 9.5px; }
+    .peak-box strong { display: block; margin: 1px 0; color: var(--ink-soft); font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 670; }
+    .peak-box span { color: var(--faint); font-size: 8.5px; font-weight: 650; letter-spacing: .05em; }
+
+    .db-meter {
+      position: relative;
+      height: 11px;
+      margin-top: 13px;
+      overflow: visible;
+      border-radius: 99px;
+      background: #ece9e1;
+      box-shadow: inset 0 0 0 1px rgba(122, 115, 99, .05);
+    }
+
+    .db-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #71a99e 0%, #168777 56%, #d09134 82%, #c2574f 100%);
+      transition: width 80ms linear;
+    }
+
+    .db-peak-mark {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      left: 0%;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      opacity: 0;
+      transition: left 90ms linear, opacity .2s ease;
+    }
+
+    .db-scale {
+      position: relative;
+      height: 22px;
+      margin-top: 4px;
+      color: var(--faint);
+      font-size: 8.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .db-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .db-scale span::before { content: ""; display: block; width: 1px; height: 3px; margin: 0 auto 2px; background: #d8d4ca; }
+    .db-scale span:first-child { transform: none; }
+    .db-scale span:first-child::before { margin-left: 0; }
+    .db-scale span:last-child { transform: translateX(-100%); }
+    .db-scale span:last-child::before { margin-right: 0; margin-left: auto; }
+
+    .db-note {
+      min-height: 28px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 9.5px;
+      line-height: 1.42;
+    }
+
+    .audio-divider { height: 1px; margin: 10px 0 10px; background: var(--line-soft); }
+
+    .speaker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .speaker-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .speaker-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 10px; background: var(--blue-soft); color: var(--blue); }
+    .speaker-icon svg { width: 16px; height: 16px; }
+    .speaker-info strong { display: block; margin-bottom: 1px; color: var(--ink-soft); font-size: 11.5px; font-weight: 650; }
+    .speaker-info span { display: block; overflow: hidden; color: var(--muted); font-size: 9.5px; text-overflow: ellipsis; white-space: nowrap; }
+
+    .tone-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 31px;
+      padding: 0 11px;
+      border: 1px solid #d4e0e8;
+      border-radius: 10px;
+      background: #f6fafc;
+      color: #365d7e;
+      font-size: 10.5px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    .tone-button:hover { background: var(--blue-soft); }
+    .tone-button:active { transform: scale(.97); }
+    .tone-button.is-playing svg { animation: breathe .7s ease-in-out infinite; }
+    .tone-button svg { width: 13px; height: 13px; }
+
+    .speaker-answer {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 9.5px;
+    }
+
+    .speaker-answer.is-visible { display: flex; }
+    .speaker-answer button { height: 24px; padding: 0 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-soft); font-size: 9.5px; font-weight: 640; cursor: pointer; }
+    .speaker-answer button:hover { background: var(--surface-soft); }
+
+    /* System */
+    .spec-list { display: grid; margin-top: -2px; }
+    .spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 43px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .spec-row:last-child { border-bottom: 0; }
+    .spec-row span { flex: 0 0 auto; color: var(--muted); font-size: 10.5px; }
+    .spec-row strong { overflow: hidden; color: var(--ink-soft); font-size: 11.5px; font-variant-numeric: tabular-nums; font-weight: 630; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+    .spec-row strong.good { color: var(--teal-deep); }
+
+    .system-foot {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 10px;
+      color: var(--muted);
+      font-size: 9.5px;
+      line-height: 1.4;
+    }
+
+    .system-foot i { width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%; background: var(--green); }
+
+    /* Keyboard */
+    .keyboard-card { display: flex; flex-direction: column; }
+    .keyboard-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(150px, .72fr);
+      gap: 22px;
+      align-items: stretch;
+      flex: 1 1 auto;
+    }
+
+    .typing-zone { min-width: 0; }
+    .field-label { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; color: var(--muted); font-size: 10.5px; }
+    .field-label strong { color: var(--ink-soft); font-weight: 650; }
+    .clear-button { padding: 0; border: 0; background: none; color: var(--muted); font-size: 10px; cursor: pointer; }
+    .clear-button:hover { color: var(--teal); }
+
+    .target-line {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 9px;
+    }
+
+    .target-word {
+      display: flex;
+      gap: 3px;
+      font-family: "SF Mono", "Menlo", "Monaco", monospace;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: .015em;
+    }
+
+    .target-char {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 27px;
+      border-bottom: 2px solid #dbd7cc;
+      color: var(--ink-soft);
+      transition: color .16s ease, border-color .16s ease, transform .16s ease;
+    }
+
+    .target-char.space {
+      width: 29px;
+      border-bottom-style: dashed;
+      color: #7f8e87;
+      font-family: var(--sans);
+      font-size: 8.5px;
+      font-weight: 650;
+      letter-spacing: .04em;
+    }
+    .target-char.done { border-color: var(--teal); color: var(--teal-deep); transform: translateY(-1px); }
+    .target-char.wrong { border-color: var(--red); color: var(--red); }
+    .target-progress { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .type-input {
+      display: block;
+      width: 100%;
+      height: 48px;
+      padding: 0 15px;
+      border: 1.5px solid #d8d4c9;
+      border-radius: 13px;
+      outline: 0;
+      background: #fffefb;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 560;
+      letter-spacing: .015em;
+      caret-color: var(--teal);
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .type-input::placeholder { color: #b5b7af; font-weight: 450; }
+    .type-input:focus { border-color: #73a99f; background: #fff; box-shadow: 0 0 0 3px rgba(18, 109, 99, .09); }
+    .type-input.is-ok { border-color: #63a68d; background: #f7fcf9; }
+    .type-input.is-wrong { border-color: #dca7a7; }
+
+    .typing-feedback { display: flex; align-items: center; gap: 7px; min-height: 28px; margin-top: 7px; color: var(--muted); font-size: 10px; }
+    .typing-feedback svg { width: 13px; height: 13px; flex: 0 0 auto; }
+    .typing-feedback.is-ok { color: var(--green); }
+    .typing-feedback.is-wrong { color: var(--red); }
+
+    .key-reader {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding: 12px 15px;
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      background: var(--surface-soft);
+    }
+
+    .key-reader-label { margin-bottom: 8px; color: var(--muted); font-size: 9.5px; font-weight: 600; letter-spacing: .035em; }
+    .keycap {
+      display: grid;
+      place-items: center;
+      min-width: 62px;
+      width: fit-content;
+      height: 42px;
+      max-width: 100%;
+      padding: 0 13px;
+      border: 1px solid #d7d2c6;
+      border-bottom-width: 3px;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-family: "SF Mono", "Menlo", "Monaco", monospace;
+      font-size: 16px;
+      font-weight: 650;
+      box-shadow: 0 2px 4px rgba(50, 45, 32, .055);
+      transition: transform .07s ease, border-color .07s ease, background .07s ease;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .keycap.is-down { transform: translateY(2px); border-bottom-width: 1px; background: var(--teal-soft); border-color: #8abbb1; color: var(--teal-deep); }
+    .key-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 9px; }
+    .key-meta strong { overflow: hidden; color: var(--ink-soft); font-family: "SF Mono", "Menlo", monospace; font-size: 9px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Pointer */
+    .pointer-card { display: flex; flex-direction: column; }
+    .pointer-pad {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 1 1 auto;
+      min-height: 133px;
+      overflow: hidden;
+      border: 1px dashed #cfc9bc;
+      border-radius: 17px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      text-align: center;
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .pointer-pad:hover { border-color: #a8bbb4; background: #f6f9f6; }
+    .pad-copy { position: relative; z-index: 1; pointer-events: none; }
+    .pad-icon { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 auto 7px; border-radius: 12px; background: var(--teal-soft); color: var(--teal); }
+    .pad-icon svg { width: 18px; height: 18px; }
+    .pad-copy strong { display: block; margin-bottom: 3px; color: var(--ink-soft); font-size: 11.5px; font-weight: 640; }
+    .pad-copy span { font-size: 9.5px; }
+
+    .click-ripple {
+      position: absolute;
+      z-index: 0;
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
+      border: 2px solid var(--teal);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: ripple-out .45s ease-out both;
+    }
+
+    @keyframes ripple-out {
+      from { opacity: .65; transform: scale(.35); }
+      to { opacity: 0; transform: scale(2.2); }
+    }
+
+    .pointer-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; }
+    .pointer-stat { padding-left: 12px; border-left: 1px solid var(--line-soft); min-width: 0; }
+    .pointer-stat:first-child { padding-left: 1px; border-left: 0; }
+    .pointer-stat small { display: block; margin-bottom: 2px; color: var(--faint); font-size: 9px; }
+    .pointer-stat strong { display: block; overflow: hidden; color: var(--ink-soft); font-size: 12.5px; font-variant-numeric: tabular-nums; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Network */
+    .network-card { display: flex; flex-direction: column; }
+    .network-hero { display: flex; align-items: center; gap: 13px; margin: 1px 0 12px; }
+    .signal-mark { display: flex; align-items: flex-end; justify-content: center; gap: 3px; width: 44px; height: 44px; flex: 0 0 auto; padding: 10px; border-radius: 14px; background: var(--green-soft); color: var(--green); transition: background .25s ease, color .25s ease; }
+    .signal-mark i { width: 4px; border-radius: 2px; background: currentColor; opacity: .9; }
+    .signal-mark i:nth-child(1) { height: 7px; }
+    .signal-mark i:nth-child(2) { height: 12px; }
+    .signal-mark i:nth-child(3) { height: 17px; }
+    .signal-mark i:nth-child(4) { height: 22px; }
+    .network-card.is-checking .signal-mark { color: var(--amber); background: var(--amber-soft); }
+    .network-card.is-checking .signal-mark i { animation: breathe 1s ease-in-out infinite; }
+    .network-card.is-checking .signal-mark i:nth-child(2) { animation-delay: .12s; }
+    .network-card.is-checking .signal-mark i:nth-child(3) { animation-delay: .24s; }
+    .network-card.is-checking .signal-mark i:nth-child(4) { animation-delay: .36s; }
+    .network-card.is-bad .signal-mark { color: var(--red); background: var(--red-soft); }
+    .network-card.is-bad .signal-mark i { opacity: .25; }
+
+    .latency { color: var(--ink); font-size: 30px; font-variant-numeric: tabular-nums; font-weight: 570; letter-spacing: -.045em; line-height: 1; }
+    .latency small { margin-left: 4px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0; }
+
+    .network-list { display: grid; margin-top: 2px; }
+    .network-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 38px; border-bottom: 1px solid var(--line-soft); font-size: 10.5px; }
+    .network-row:last-child { border-bottom: 0; }
+    .network-row span { color: var(--muted); }
+    .network-row strong { overflow: hidden; color: var(--ink-soft); font-size: 11px; font-weight: 640; text-overflow: ellipsis; white-space: nowrap; }
+    .network-row strong.good { color: var(--teal-deep); }
+    .network-row strong.bad { color: var(--red); }
+    .network-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 4px; color: var(--muted); font-size: 9.5px; line-height: 1.4; }
+    .text-button { padding: 0; border: 0; background: none; color: var(--teal); font-size: 10px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+    .text-button:hover { color: var(--teal-deep); }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 19px;
+      color: #818a84;
+      font-size: 9.5px;
+      letter-spacing: .015em;
+      animation: rise .48s .3s cubic-bezier(.22, .72, .24, 1) both;
+    }
+
+    .footer-left, .footer-right { display: flex; align-items: center; gap: 7px; }
+    .footer svg { width: 11px; height: 11px; opacity: .8; }
+    .footer .dot { width: 3px; height: 3px; border-radius: 50%; background: #a8ada8; }
+
+    @media (max-width: 1230px) {
+      .page { height: auto; }
+      .camera-card { grid-column: span 6; }
+      .audio-card { grid-column: span 6; }
+      .system-card { grid-column: span 4; min-height: 300px; }
+      .keyboard-card { grid-column: span 8; }
+      .pointer-card { grid-column: span 4; }
+      .network-card { grid-column: span 5; }
+      .key-reader { grid-column: auto; }
+    }
+
+    @media (max-width: 880px) {
+      .page { padding: 24px 20px 18px; }
+      .masthead { align-items: flex-start; flex-direction: column; }
+      .header-tools { width: 100%; justify-content: space-between; }
+      .check-strip { flex-wrap: wrap; }
+      .check-chip { flex: 1 0 27%; }
+      .camera-card, .audio-card, .system-card, .keyboard-card, .pointer-card, .network-card { grid-column: 1 / -1; }
+      .keyboard-body { grid-template-columns: 1fr; }
+      .key-reader { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px; }
+      .key-reader-label { width: 100%; margin: 0; }
+      .key-meta { margin: 0 0 0 auto; flex-direction: column; gap: 2px; }
+      .footer { align-items: flex-start; flex-direction: column; gap: 6px; }
+    }
+
+    @media (max-width: 520px) {
+      .header-tools { align-items: stretch; flex-direction: column; }
+      .language-switch { align-self: stretch; }
+      .language-switch button { flex: 1 1 0; }
+      .overall { justify-content: center; }
+      .check-chip { flex-basis: 40%; }
+      .target-line { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .target-word { font-size: 16px; }
+      .target-char { width: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="branding">
+        <div class="kicker">UrFU · Exam Readiness</div>
+        <h1>考前设备自检</h1>
+        <p class="subtitle">确认影像、声音、输入设备与考试环境均已就绪。</p>
+      </div>
+      <div class="header-tools">
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" aria-pressed="true" lang="zh-CN">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-lang="ru" aria-pressed="false" lang="ru">РУ</button>
+        </div>
+        <div class="overall" id="overallPanel" role="status" aria-live="polite">
+          <div class="progress-ring" aria-hidden="true">
+            <svg viewBox="0 0 43 43">
+              <circle class="ring-track" cx="21.5" cy="21.5" r="17"></circle>
+              <circle class="ring-value" id="ringValue" cx="21.5" cy="21.5" r="17"></circle>
+            </svg>
+            <span id="ringNumber">0/7</span>
+          </div>
+          <div class="overall-copy"><small>整体状态</small><strong id="overallText">正在检查设备…</strong></div>
+        </div>
+        <button class="reset-button" id="resetAll" type="button" aria-label="重新进行全部检测">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 1 0-2.3 6.1"/><path d="M20 4v7h-7"/></svg>
+          <span id="resetLabel">重新检测</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="check-strip" aria-label="检测项目进度">
+      <div class="check-chip is-checking" data-chip="environment"><i class="chip-dot"></i><span>系统环境</span></div>
+      <div class="check-chip is-checking" data-chip="camera"><i class="chip-dot"></i><span>摄像头</span></div>
+      <div class="check-chip is-checking" data-chip="microphone"><i class="chip-dot"></i><span>麦克风</span></div>
+      <div class="check-chip is-pending" data-chip="keyboard"><i class="chip-dot"></i><span>键盘输入</span></div>
+      <div class="check-chip is-pending" data-chip="pointer"><i class="chip-dot"></i><span>指针设备</span></div>
+      <div class="check-chip is-pending" data-chip="speaker"><i class="chip-dot"></i><span>扬声器</span></div>
+      <div class="check-chip is-checking" data-chip="network"><i class="chip-dot"></i><span>网络连接</span></div>
+    </div>
+
+    <main class="grid">
+      <!-- Camera -->
+      <section class="card camera-card" aria-labelledby="cameraTitle">
+        <div class="card-head">
+          <div class="card-title">
+            <div class="title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10.2V8.3c0-.8-.6-1.3-1.3-1.3H5.3C4.6 7 4 7.5 4 8.3v7.4c0 .8.6 1.3 1.3 1.3h8.4c.7 0 1.3-.5 1.3-1.3v-1.9l4.1 2.4c.7.4 1.4-.1 1.4-.8V8.6c0-.7-.7-1.2-1.4-.8L15 10.2Z"/></svg>
+            </div>
+            <div><small>01 · Camera</small><h2 id="cameraTitle">摄像头</h2></div>
+          </div>
+          <span class="pill is-checking" id="cameraPill">检测中</span>
+        </div>
+        <div class="camera-view" id="cameraView">
+          <div class="camera-empty">
+            <div class="empty-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10.2V8.3c0-.8-.6-1.3-1.3-1.3H5.3C4.6 7 4 7.5 4 8.3v7.4c0 .8.6 1.3 1.3 1.3h8.4c.7 0 1.3-.5 1.3-1.3v-1.9l4.1 2.4c.7.4 1.4-.1 1.4-.8V8.6c0-.7-.7-1.2-1.4-.8L15 10.2Z"/></svg>
+              <span>正在等待摄像头画面</span>
+            </div>
+          </div>
+          <video id="cameraPreview" autoplay muted playsinline></video>
+          <div class="camera-shade"></div>
+          <div class="camera-live-tag"><i></i><span>实时画面</span></div>
+          <div class="camera-caption"><span id="cameraOverlayName">摄像头</span><span id="cameraOverlayRes">— × —</span></div>
+          <div class="camera-error-box">
+            <div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10.2V8.3c0-.8-.6-1.3-1.3-1.3H5.3C4.6 7 4 7.5 4 8.3v7.4c0 .8.6 1.3 1.3 1.3h8.4c.7 0 1.3-.5 1.3-1.3v-1.9l4.1 2.4c.7.4 1.4-.1 1.4-.8V8.6c0-.7-.7-1.2-1.4-.8L15 10.2Z"/><path d="m4 4 16 16"/></svg>
+              <strong id="cameraErrorTitle">摄像头未能启动</strong>
+              <span id="cameraErrorText">请检查 macOS 的摄像头权限。</span>
+            </div>
+          </div>
+        </div>
+        <div class="camera-stats">
+          <div class="camera-stat" id="statResolution"><small>分辨率</small><strong id="resolutionValue">—</strong></div>
+          <div class="camera-stat" id="statFps"><small>实时帧率</small><strong id="fpsValue">—</strong></div>
+          <div class="camera-stat" id="statCameraState"><small>画面状态</small><strong id="cameraStateValue">等待中</strong></div>
+        </div>
+      </section>
+
+      <!-- Audio -->
+      <section class="card audio-card" id="audioCard" aria-labelledby="audioTitle">
+        <div class="card-head">
+          <div class="card-title">
+            <div class="title-icon amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3 0h6"/></svg>
+            </div>
+            <div><small>02 · Audio</small><h2 id="audioTitle">麦克风与扬声器</h2></div>
+          </div>
+          <span class="pill is-checking" id="micPill">检测中</span>
+        </div>
+
+        <div class="db-top">
+          <div>
+            <div class="db-reading"><span id="dbValue">—</span><span class="db-unit">dBFS</span></div>
+            <div class="db-caption">当前输入电平 · 说话时数值与色条会上升</div>
+          </div>
+          <div class="peak-box"><small>捕获峰值</small><strong id="peakDbValue">—</strong><span>dBFS</span></div>
+        </div>
+        <div class="db-meter" aria-label="实时分贝电平条">
+          <div class="db-fill" id="dbFill"></div>
+          <div class="db-peak-mark" id="dbPeakMark"></div>
+        </div>
+        <div class="db-scale" aria-hidden="true">
+          <span style="left:0%">−60</span><span style="left:20%">−48</span><span style="left:40%">−36</span><span style="left:60%">−24</span><span style="left:80%">−12</span><span style="left:100%">0</span>
+        </div>
+        <p class="db-note" id="dbNote">显示范围 −60 至 0 dBFS。dBFS 是数字输入电平，安静时较低、说话时升高；它不等同于经校准的声压级 dB SPL。</p>
+
+        <div class="audio-divider"></div>
+        <div class="speaker-row">
+          <div class="speaker-info">
+            <div class="speaker-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.5 6.8a7.3 7.3 0 0 1 0 10.4"/></svg>
+            </div>
+            <div><strong>扬声器 / 耳机</strong><span id="speakerStatus">播放一段轻提示音，确认能听见</span></div>
+          </div>
+          <button class="tone-button" id="playTone" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 5.7v12.6a.7.7 0 0 0 1.1.6l9.4-6.3a.7.7 0 0 0 0-1.2L9.3 5.1a.7.7 0 0 0-1.1.6Z"/></svg>
+            <span id="toneButtonText">播放提示音</span>
+          </button>
+        </div>
+        <div class="speaker-answer" id="speakerAnswer">
+          <span>听到提示音了吗？</span>
+          <button id="heardYes" type="button">听到了</button>
+          <button id="heardNo" type="button">没听到</button>
+        </div>
+      </section>
+
+      <!-- System -->
+      <section class="card system-card" aria-labelledby="systemTitle">
+        <div class="card-head">
+          <div class="card-title">
+            <div class="title-icon neutral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+            </div>
+            <div><small>03 · System</small><h2 id="systemTitle">系统环境</h2></div>
+          </div>
+          <span class="pill is-checking" id="systemPill">检测中</span>
+        </div>
+        <div class="spec-list">
+          <div class="spec-row"><span>系统平台</span><strong id="platformValue">识别中…</strong></div>
+          <div class="spec-row"><span>浏览器内核</span><strong id="engineValue">识别中…</strong></div>
+          <div class="spec-row"><span>显示输出</span><strong id="displayValue">读取中…</strong></div>
+          <div class="spec-row"><span>屏幕刷新率</span><strong id="refreshValue">测量中…</strong></div>
+          <div class="spec-row"><span>本地时间</span><strong id="clockValue">—</strong></div>
+          <div class="spec-row"><span>页面焦点</span><strong class="good" id="focusValue">前台运行</strong></div>
+        </div>
+        <div class="system-foot"><i></i><span id="systemFootText">媒体接口与页面脚本工作正常</span></div>
+      </section>
+
+      <!-- Keyboard -->
+      <section class="card keyboard-card" aria-labelledby="keyboardTitle">
+        <div class="card-head">
+          <div class="card-title">
+            <div class="title-icon blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="18.4" height="12" rx="2.6"/><path d="M6 10h.01M9.2 10h.01M12.4 10h.01M15.6 10h.01M18 10h.01M8 14h8"/></svg>
+            </div>
+            <div><small>04 · Keyboard</small><h2 id="keyboardTitle">键盘输入</h2></div>
+          </div>
+          <span class="pill is-pending" id="keyboardPill">等待输入</span>
+        </div>
+        <div class="keyboard-body">
+          <div class="typing-zone">
+            <div class="field-label"><span>请输入 Exam 2026 · 中间按一次空格键</span><button class="clear-button" id="clearInput" type="button">清空输入</button></div>
+            <div class="target-line">
+              <div class="target-word" id="targetWord" aria-label="Exam 2026"></div>
+              <span class="target-progress" id="targetProgress">0 / 9</span>
+            </div>
+            <input class="type-input" id="typeInput" type="text" maxlength="24" placeholder="在这里输入 Exam 2026" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="键盘输入测试">
+            <div class="typing-feedback" id="typingFeedback" role="status" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.8 6v5.1c0 4.3 2.9 7.7 7.2 9.9 4.3-2.2 7.2-5.6 7.2-9.9V6L12 3Z"/></svg>
+              <span id="typingFeedbackText">请用键盘完整输入短句；“空格”处按一次普通空格键，可使用退格键修改。</span>
+            </div>
+          </div>
+          <div class="key-reader">
+            <div class="key-reader-label">最近一次按键</div>
+            <div class="keycap" id="keycap">—</div>
+            <div class="key-meta"><span>物理键码 <strong id="keyCode">—</strong></span><span>按键次数 <strong id="keyCount">0</strong></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pointer -->
+      <section class="card pointer-card" aria-labelledby="pointerTitle">
+        <div class="card-head">
+          <div class="card-title">
+            <div class="title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 8.3V6.4a1.4 1.4 0 0 1 2.8 0v4.1M11 10.5V5.8a1.4 1.4 0 0 1 2.8 0v4.7M13.8 10.5V6.8a1.4 1.4 0 0 1 2.8 0v4.3M16.6 11.1V9.2a1.4 1.4 0 0 1 2.8 0v5.1c0 3.7-2.6 6.2-6.3 6.2h-.8c-2.2 0-3.8-1-5.2-2.8l-3-4.2a1.5 1.5 0 0 1 2.3-1.9l1.8 1.9"/></svg>
+            </div>
+            <div><small>05 · Pointer</small><h2 id="pointerTitle">鼠标 / 触控板</h2></div>
+          </div>
+          <span class="pill is-pending" id="pointerPill">等待操作</span>
+        </div>
+        <div class="pointer-pad" id="pointerPad" role="application" aria-label="点击并滚动此区域以测试指针设备">
+          <div class="pad-copy">
+            <div class="pad-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.8 18 9l-5 1.7L11.6 16 8 3.8Z"/></svg>
+            </div>
+            <strong>在此区域点击并滚动</strong>
+            <span>使用鼠标单击、触控板点按，并双指滚动</span>
+          </div>
+        </div>
+        <div class="pointer-stats">
+          <div class="pointer-stat"><small>点击</small><strong id="clickCount">0 次</strong></div>
+          <div class="pointer-stat"><small>滚动</small><strong id="scrollCount">0 次</strong></div>
+          <div class="pointer-stat"><small>坐标</small><strong id="pointerCoord">— , —</strong></div>
+        </div>
+      </section>
+
+      <!-- Network -->
+      <section class="card network-card" id="networkCard" aria-labelledby="networkTitle">
+        <div class="card-head">
+          <div class="card-title">
+            <div class="title-icon blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.3 9.3a11.4 11.4 0 0 1 15.4 0M7.2 12.4a7.2 7.2 0 0 1 9.6 0M10 15.4a3.2 3.2 0 0 1 4 0"/><circle cx="12" cy="18.4" r=".8" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div><small>06 · Network</small><h2 id="networkTitle">网络连接</h2></div>
+          </div>
+          <span class="pill is-checking" id="networkPill">检测中</span>
+        </div>
+        <div class="network-hero">
+          <div class="signal-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="latency"><span id="latencyValue">—</span><small>ms</small></div>
+        </div>
+        <div class="network-list">
+          <div class="network-row"><span>考试入口</span><strong>exam1.urfu.ru</strong></div>
+          <div class="network-row"><span>连通结果</span><strong id="networkResult">正在连接…</strong></div>
+          <div class="network-row"><span>系统网络状态</span><strong id="onlineValue">—</strong></div>
+        </div>
+        <div class="network-foot">
+          <span>仅检测 UrFU 考试入口的访问延迟</span>
+          <button class="text-button" id="retryNetwork" type="button">重新测速</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg>
+        <span>影像与声音仅在本机实时分析，不录像、不录音、不上传</span><span class="dot"></span><span>关闭页面后即释放</span>
+      </div>
+      <div class="footer-right"><span>独立设备诊断页面</span><span class="dot"></span><span>不代表 UrFU 正式监考结果</span></div>
+    </footer>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* ───────── Interface language: 中文 / English / Русский ───────── */
+    var I18N = {
+      en: {
+        "考前设备自检": "Exam Device Check",
+        "确认影像、声音、输入设备与考试环境均已就绪。": "Make sure video, audio, input devices, and the exam environment are ready.",
+        "整体状态": "Overall status",
+        "正在检查设备…": "Checking devices…",
+        "重新检测": "Check again",
+        "检测中": "Checking",
+        "重新检测中": "Checking",
+        "待操作": "Ready to test",
+        "已通过": "Passed",
+        "需处理": "Action needed",
+        "全部通过 · 设备已就绪": "All checks passed · Devices ready",
+        " 项需处理 · 已通过 ": " need attention · passed ",
+        " 项": " checks",
+        "已通过 ": "Passed ",
+        " 项 · 请继续完成检查": " checks · complete the interactive checks",
+        "{failed} 项需处理 · 已通过 {passed} 项": "To fix: {failed} · Passed: {passed}",
+        "已通过 {passed} 项 · 请继续完成检查": "Passed: {passed}/7 · Complete the interactive checks",
+        "已通过 {passed} 项": "Passed: {passed}/7",
+        "系统环境": "System environment",
+        "摄像头": "Camera",
+        "麦克风": "Microphone",
+        "键盘输入": "Keyboard input",
+        "指针设备": "Pointer device",
+        "扬声器": "Speaker",
+        "网络连接": "Network",
+        "正在等待摄像头画面": "Waiting for the camera feed",
+        "实时画面": "Live preview",
+        "摄像头未能启动": "Camera could not start",
+        "请检查 macOS 的摄像头权限。": "Check camera access for Safe Exam Browser in macOS settings.",
+        "分辨率": "Resolution",
+        "实时帧率": "Live frame rate",
+        "画面状态": "Video status",
+        "等待中": "Waiting",
+        "没有可用的摄像头轨道": "No camera track is available",
+        "请确认摄像头工作正常，然后重新检测。": "Make sure the camera is working, then check again.",
+        "默认摄像头": "Default camera",
+        "正在采集": "Capturing",
+        "实时": "Live",
+        "不可用": "Unavailable",
+        "未找到": "Not found",
+        "麦克风与扬声器": "Microphone & speakers",
+        "当前输入电平 · 说话时数值与色条会上升": "Current input level · value and bar rise when you speak",
+        "捕获峰值": "Captured peak",
+        "显示范围 −60 至 0 dBFS。dBFS 是数字输入电平，安静时较低、说话时升高；它不等同于经校准的声压级 dB SPL。": "Range: −60 to 0 dBFS. dBFS is the relative digital input level: it is lower when quiet and rises when you speak. It is not calibrated sound pressure level (dB SPL).",
+        "请说话": "Please speak",
+        "麦克风已打开。请自然地说“一、二、三”；数值上升并被标记为已捕获后即通过。dBFS 是相对数字电平，不是 dB SPL。": "The microphone is on. Say “one, two, three” naturally. The check passes when the level rises and sound is detected. dBFS is a relative digital level, not dB SPL.",
+        "已捕获到清晰声音，麦克风工作正常。继续说话时，分贝数值、色条与峰值会持续变化。dBFS 不是声压级 dB SPL。": "Clear sound detected. The microphone is working. As you keep speaking, the dB reading, bar, and peak will keep changing. dBFS is not sound pressure level (dB SPL).",
+        "声音正常": "Sound OK",
+        "麦克风已授权，但音量分析未能启动：": "Microphone access was granted, but level analysis could not start: ",
+        "分析失败": "Analysis failed",
+        "没有检测到麦克风输入轨道，请检查设备连接后重新检测。": "No microphone input track was detected. Check the device connection and try again.",
+        "扬声器 / 耳机": "Speakers / headphones",
+        "播放一段轻提示音，确认能听见": "Play a soft tone and confirm you can hear it",
+        "播放提示音": "Play tone",
+        "听到提示音了吗？": "Did you hear the tone?",
+        "听到了": "Yes, I heard it",
+        "没听到": "No",
+        "正在播放…": "Playing…",
+        "正在播放 ": "Playing a soft ",
+        " Hz 轻提示音": " Hz tone",
+        "正在播放 587 Hz 轻提示音": "Playing a soft 587 Hz tone",
+        "待确认": "Confirm",
+        "再听一次": "Play again",
+        "提示音播放完毕，请确认是否听到": "Tone finished. Did you hear it?",
+        "提示音播放失败：": "Could not play the tone: ",
+        "播放失败": "Playback failed",
+        "已确认听到提示音，输出正常": "Tone confirmed audible. Audio output is working.",
+        "输出正常": "Output OK",
+        "未听到：请调高系统音量、取消静音并检查输出设备": "Not heard: raise the system volume, unmute the Mac, and check the output device.",
+        "请检查音量": "Check volume",
+        "无法完成扬声器测试：": "Speaker test unavailable: ",
+        "系统平台": "Platform",
+        "识别中…": "Detecting…",
+        "浏览器内核": "Browser engine",
+        "显示输出": "Display output",
+        "读取中…": "Reading…",
+        "屏幕刷新率": "Refresh rate",
+        "测量中…": "Measuring…",
+        "本地时间": "Local time",
+        "页面焦点": "Page focus",
+        "前台运行": "Active",
+        "后台": "Background",
+        "未知平台": "Unknown platform",
+        "无法估算": "Unable to estimate",
+        "媒体接口与页面脚本工作正常": "Media interfaces and page scripts are working normally",
+        "部分媒体接口不可用": "Some media interfaces are unavailable",
+        "环境正常": "Environment OK",
+        "环境受限": "Limited environment",
+        "等待输入": "Awaiting input",
+        "请输入 Exam 2026 · 中间按一次空格键": "Type Exam 2026 · press Space once between the words",
+        "清空输入": "Clear",
+        "请用键盘完整输入短句；“空格”处按一次普通空格键，可使用退格键修改。": "Type the full phrase using the keyboard. Press the Space bar once at “Space”; use Backspace to correct mistakes.",
+        "最近一次按键": "Last key",
+        "物理键码": "Physical key code",
+        "按键次数": "Key presses",
+        "空格": "Space",
+        "输入中": "Typing",
+        "输入正常": "Input OK",
+        "输入完全正确。键盘按键与字符输入均正常。": "Input is correct. Keyboard presses and character input are working normally.",
+        "有字符不匹配，请使用退格键修正；注意大小写，并确认中间按了一次空格键。": "Some characters do not match. Use Backspace to correct them; check letter case and make sure you pressed Space once in the middle.",
+        "输入正确，请继续输入剩余的 ": "Correct so far. Type the remaining ",
+        " 个字符。": " characters.",
+        "输入正确，请继续输入剩余的 {remaining} 个字符。": "Correct so far. Type the remaining {remaining} characters.",
+        "在这里输入 Exam 2026": "Type Exam 2026 here",
+        "键盘输入测试": "Keyboard input test",
+        "鼠标 / 触控板": "Mouse / trackpad",
+        "等待操作": "Ready to test",
+        "在此区域点击并滚动": "Click and scroll in this area",
+        "使用鼠标单击、触控板点按，并双指滚动": "Click with a mouse or press the trackpad, then scroll with two fingers",
+        "点击": "Clicks",
+        "滚动": "Scrolls",
+        "坐标": "Position",
+        "0 次": "0 times",
+        "点击并滚动此区域以测试指针设备": "Click and scroll in this area to test the pointer device",
+        "操作正常": "Pointer OK",
+        "请滚动": "Scroll to continue",
+        "请点击": "Click to continue",
+        " 次": " times",
+        " 次点击": " clicks",
+        " 次滚动": " scrolls",
+        "考试入口": "Exam portal",
+        "连通结果": "Connection",
+        "正在连接…": "Connecting…",
+        "系统网络状态": "System network status",
+        "仅检测 UrFU 考试入口的访问延迟": "Measures access latency to the UrFU exam portal only",
+        "重新测速": "Test again",
+        "在线": "Online",
+        "离线": "Offline",
+        "系统报告离线": "System reports offline",
+        "未连接": "Disconnected",
+        "连接正常": "Connected",
+        "可以访问，延迟较高": "Reachable, high latency",
+        "连接超时": "Connection timed out",
+        "无法访问": "Unreachable",
+        "请检查网络": "Check the network",
+        "设备访问被系统拒绝": "Device access denied by the system",
+        "请到 macOS“系统设置 → 隐私与安全性”中允许 Safe Exam Browser 使用摄像头与麦克风，然后点击“重新检测”。": "Allow Safe Exam Browser to use the camera and microphone in macOS System Settings → Privacy & Security, then click Check again.",
+        "未找到可用设备": "No available device found",
+        "请确认摄像头和麦克风已连接或已启用。": "Make sure the camera and microphone are connected and enabled.",
+        "设备暂时无法使用": "Device temporarily unavailable",
+        "设备可能正被其他应用占用。请关闭占用它的应用后重新检测。": "The device may be in use by another app. Close that app, then check again.",
+        "设备启动失败": "Could not start the device",
+        "未知错误": "Unknown error",
+        "getUserMedia 不可用": "getUserMedia unavailable",
+        "影像与声音仅在本机实时分析，不录像、不录音、不上传": "Video and audio are analyzed in real time only on this device. Nothing is recorded or uploaded.",
+        "关闭页面后即释放": "Released when the page closes",
+        "独立设备诊断页面": "Independent device diagnostic",
+        "不代表 UrFU 正式监考结果": "Not an official UrFU proctoring result",
+        "重新进行全部检测": "Run all checks again",
+        "检测项目进度": "Check progress",
+        "实时分贝电平条": "Live decibel level bar"
+      },
+      ru: {
+        "考前设备自检": "Проверка оборудования к экзамену",
+        "确认影像、声音、输入设备与考试环境均已就绪。": "Убедитесь, что камера, звук, устройства ввода и среда для экзамена готовы.",
+        "整体状态": "Общий статус",
+        "正在检查设备…": "Проверка устройств…",
+        "重新检测": "Проверить снова",
+        "检测中": "Проверка",
+        "重新检测中": "Проверка",
+        "待操作": "Ожидает проверки",
+        "已通过": "Пройдено",
+        "需处理": "Нужно исправить",
+        "全部通过 · 设备已就绪": "Всё пройдено · Оборудование готово",
+        " 项需处理 · 已通过 ": " требуют внимания · пройдено ",
+        " 项": " проверок",
+        "已通过 ": "Пройдено ",
+        " 项 · 请继续完成检查": " проверок · завершите интерактивные проверки",
+        "{failed} 项需处理 · 已通过 {passed} 项": "Требуют внимания: {failed} · Пройдено: {passed}",
+        "已通过 {passed} 项 · 请继续完成检查": "Пройдено: {passed}/7 · Завершите интерактивные проверки",
+        "已通过 {passed} 项": "Пройдено: {passed}/7",
+        "系统环境": "Системная среда",
+        "摄像头": "Камера",
+        "麦克风": "Микрофон",
+        "键盘输入": "Клавиатура",
+        "指针设备": "Мышь / тачпад",
+        "扬声器": "Динамики",
+        "网络连接": "Сеть",
+        "正在等待摄像头画面": "Ожидание изображения с камеры",
+        "实时画面": "Изображение в реальном времени",
+        "摄像头未能启动": "Не удалось запустить камеру",
+        "请检查 macOS 的摄像头权限。": "Проверьте разрешение на камеру для Safe Exam Browser в настройках macOS.",
+        "分辨率": "Разрешение",
+        "实时帧率": "Частота кадров",
+        "画面状态": "Состояние видео",
+        "等待中": "Ожидание",
+        "没有可用的摄像头轨道": "Нет доступной видеодорожки",
+        "请确认摄像头工作正常，然后重新检测。": "Убедитесь, что камера работает, и повторите проверку.",
+        "默认摄像头": "Камера по умолчанию",
+        "正在采集": "Захват изображения",
+        "实时": "В реальном времени",
+        "不可用": "Недоступно",
+        "未找到": "Не найдено",
+        "麦克风与扬声器": "Микрофон и динамики",
+        "当前输入电平 · 说话时数值与色条会上升": "Текущий уровень · значение и шкала растут, когда вы говорите",
+        "捕获峰值": "Пиковый уровень",
+        "显示范围 −60 至 0 dBFS。dBFS 是数字输入电平，安静时较低、说话时升高；它不等同于经校准的声压级 dB SPL。": "Диапазон: от −60 до 0 dBFS. dBFS — относительный цифровой уровень входного сигнала: в тишине он ниже, при речи повышается. Это не калиброванный уровень звукового давления (dB SPL).",
+        "请说话": "Говорите",
+        "麦克风已打开。请自然地说“一、二、三”；数值上升并被标记为已捕获后即通过。dBFS 是相对数字电平，不是 dB SPL。": "Микрофон включён. Скажите «раз, два, три». Проверка пройдёт, когда уровень вырастет и будет обнаружен звук. dBFS — относительный цифровой уровень, а не dB SPL.",
+        "已捕获到清晰声音，麦克风工作正常。继续说话时，分贝数值、色条与峰值会持续变化。dBFS 不是声压级 dB SPL。": "Звук обнаружен, микрофон работает. При речи значение дБ, шкала и пиковый уровень продолжат меняться. dBFS не равен уровню звукового давления dB SPL.",
+        "声音正常": "Звук в норме",
+        "麦克风已授权，但音量分析未能启动：": "Доступ к микрофону разрешён, но анализ уровня не запустился: ",
+        "分析失败": "Ошибка анализа",
+        "没有检测到麦克风输入轨道，请检查设备连接后重新检测。": "Входная аудиодорожка микрофона не обнаружена. Проверьте подключение устройства и повторите проверку.",
+        "扬声器 / 耳机": "Динамики / наушники",
+        "播放一段轻提示音，确认能听见": "Воспроизведите тихий сигнал и проверьте, слышен ли он",
+        "播放提示音": "Воспроизвести сигнал",
+        "听到提示音了吗？": "Вы услышали сигнал?",
+        "听到了": "Слышу",
+        "没听到": "Не слышу",
+        "正在播放…": "Воспроизведение…",
+        "正在播放 ": "Воспроизводится тихий сигнал ",
+        " Hz 轻提示音": " Гц",
+        "正在播放 587 Hz 轻提示音": "Воспроизводится тихий сигнал 587 Гц",
+        "待确认": "Подтвердите",
+        "再听一次": "Ещё раз",
+        "提示音播放完毕，请确认是否听到": "Сигнал завершён. Вы его услышали?",
+        "提示音播放失败：": "Не удалось воспроизвести сигнал: ",
+        "播放失败": "Ошибка воспроизведения",
+        "已确认听到提示音，输出正常": "Сигнал слышен. Вывод звука работает.",
+        "输出正常": "Звук в норме",
+        "未听到：请调高系统音量、取消静音并检查输出设备": "Не слышно: увеличьте громкость системы, отключите беззвучный режим и проверьте устройство вывода.",
+        "请检查音量": "Проверьте громкость",
+        "无法完成扬声器测试：": "Проверка динамиков недоступна: ",
+        "系统平台": "Платформа",
+        "识别中…": "Определение…",
+        "浏览器内核": "Браузерный движок",
+        "显示输出": "Экран",
+        "读取中…": "Считывание…",
+        "屏幕刷新率": "Частота обновления",
+        "测量中…": "Измерение…",
+        "本地时间": "Местное время",
+        "页面焦点": "Фокус страницы",
+        "前台运行": "В фокусе",
+        "后台": "В фоне",
+        "未知平台": "Неизвестная платформа",
+        "无法估算": "Не удалось определить",
+        "媒体接口与页面脚本工作正常": "Медиаинтерфейсы и сценарии страницы работают нормально",
+        "部分媒体接口不可用": "Некоторые медиаинтерфейсы недоступны",
+        "环境正常": "Среда в норме",
+        "环境受限": "Среда ограничена",
+        "等待输入": "Ожидание ввода",
+        "请输入 Exam 2026 · 中间按一次空格键": "Введите Exam 2026 · один пробел между словами",
+        "清空输入": "Очистить",
+        "请用键盘完整输入短句；“空格”处按一次普通空格键，可使用退格键修改。": "Введите всю фразу с клавиатуры. В месте «Пробел» один раз нажмите клавишу пробела; для исправления используйте Backspace.",
+        "最近一次按键": "Последняя клавиша",
+        "物理键码": "Код клавиши",
+        "按键次数": "Нажатий",
+        "空格": "Пробел",
+        "输入中": "Ввод…",
+        "输入正常": "Ввод в норме",
+        "输入完全正确。键盘按键与字符输入均正常。": "Ввод выполнен верно. Клавиатура и ввод символов работают нормально.",
+        "有字符不匹配，请使用退格键修正；注意大小写，并确认中间按了一次空格键。": "Некоторые символы не совпадают. Исправьте их клавишей Backspace; проверьте регистр и один пробел между словами.",
+        "输入正确，请继续输入剩余的 ": "Ввод верный. Введите оставшиеся ",
+        " 个字符。": " симв.",
+        "输入正确，请继续输入剩余的 {remaining} 个字符。": "Ввод верный. Осталось ввести символов: {remaining}.",
+        "在这里输入 Exam 2026": "Введите здесь Exam 2026",
+        "键盘输入测试": "Проверка ввода с клавиатуры",
+        "鼠标 / 触控板": "Мышь / тачпад",
+        "等待操作": "Ожидает действия",
+        "在此区域点击并滚动": "Нажмите и прокрутите здесь",
+        "使用鼠标单击、触控板点按，并双指滚动": "Нажмите кнопкой мыши или тачпадом, затем прокрутите двумя пальцами",
+        "点击": "Клики",
+        "滚动": "Прокрутки",
+        "坐标": "Координаты",
+        "0 次": "0 раз",
+        "点击并滚动此区域以测试指针设备": "Нажимайте и прокручивайте здесь, чтобы проверить устройство указания",
+        "操作正常": "Указатель работает",
+        "请滚动": "Прокрутите, чтобы завершить",
+        "请点击": "Нажмите, чтобы завершить",
+        " 次": " раз",
+        " 次点击": " кликов",
+        " 次滚动": " прокруток",
+        "考试入口": "Экзаменационный портал",
+        "连通结果": "Подключение",
+        "正在连接…": "Подключение…",
+        "系统网络状态": "Сеть в системе",
+        "仅检测 UrFU 考试入口的访问延迟": "Измеряет только задержку доступа к экзаменационному порталу UrFU",
+        "重新测速": "Проверить снова",
+        "在线": "В сети",
+        "离线": "Не в сети",
+        "系统报告离线": "Система сообщает: нет сети",
+        "未连接": "Нет подключения",
+        "连接正常": "Подключение работает",
+        "可以访问，延迟较高": "Доступ есть, высокая задержка",
+        "连接超时": "Время ожидания истекло",
+        "无法访问": "Нет доступа",
+        "请检查网络": "Проверьте сеть",
+        "设备访问被系统拒绝": "Доступ к устройству запрещён системой",
+        "请到 macOS“系统设置 → 隐私与安全性”中允许 Safe Exam Browser 使用摄像头与麦克风，然后点击“重新检测”。": "Разрешите Safe Exam Browser доступ к камере и микрофону в «Системные настройки macOS → Конфиденциальность и безопасность», затем нажмите «Проверить снова».",
+        "未找到可用设备": "Доступные устройства не найдены",
+        "请确认摄像头和麦克风已连接或已启用。": "Убедитесь, что камера и микрофон подключены и включены.",
+        "设备暂时无法使用": "Устройство временно недоступно",
+        "设备可能正被其他应用占用。请关闭占用它的应用后重新检测。": "Возможно, устройство занято другим приложением. Закройте его и повторите проверку.",
+        "设备启动失败": "Не удалось запустить устройство",
+        "未知错误": "Неизвестная ошибка",
+        "getUserMedia 不可用": "getUserMedia недоступен",
+        "影像与声音仅在本机实时分析，不录像、不录音、不上传": "Видео и звук анализируются только на этом устройстве в реальном времени. Запись не ведётся, данные не отправляются.",
+        "关闭页面后即释放": "Освобождаются после закрытия страницы",
+        "独立设备诊断页面": "Независимая диагностика оборудования",
+        "不代表 UrFU 正式监考结果": "Не является официальным результатом прокторинга UrFU",
+        "重新进行全部检测": "Выполнить все проверки заново",
+        "检测项目进度": "Ход проверки",
+        "实时分贝电平条": "Шкала уровня звука в реальном времени"
+      }
+    };
+    var UI_LOCALES = { zh: 'zh-CN', en: 'en-GB', ru: 'ru-RU' };
+    var REVERSE_I18N = { en: {}, ru: {} };
+    Object.keys(I18N.en).forEach(function (key) {
+      REVERSE_I18N.en[I18N.en[key]] = key;
+      REVERSE_I18N.ru[I18N.ru[key]] = key;
+    });
+
+    function detectLanguage() {
+      var hash = (location.hash || '').match(/(?:^#|&)lang=(zh|en|ru)(?:&|$)/);
+      if (hash) return hash[1];
+      try {
+        var saved = window.localStorage.getItem('examDeviceCheckLanguage');
+        if (saved === 'zh' || saved === 'en' || saved === 'ru') return saved;
+      } catch (_) {}
+      return 'zh';
+    }
+
+    var currentLang = detectLanguage();
+
+    function tr(source, vars) {
+      var text = currentLang === 'zh' ? source : ((I18N[currentLang] && I18N[currentLang][source]) || source);
+      if (vars) {
+        Object.keys(vars).forEach(function (name) {
+          text = text.split('{' + name + '}').join(String(vars[name]));
+        });
+      }
+      return text;
+    }
+
+    function sourceKey(text) {
+      if (!text) return text;
+      if (Object.prototype.hasOwnProperty.call(I18N.en, text)) return text;
+      return REVERSE_I18N[currentLang][text] || REVERSE_I18N.en[text] || REVERSE_I18N.ru[text] || text;
+    }
+
+    function uiLocale() { return UI_LOCALES[currentLang] || 'zh-CN'; }
+
+    var staticTextNodes = [];
+    var staticAttributes = [];
+    var staticLanguageReady = false;
+
+    function collectStaticText() {
+      if (staticLanguageReady) return;
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var raw = node.nodeValue || '';
+        var key = raw.trim();
+        if (key && Object.prototype.hasOwnProperty.call(I18N.en, key)) {
+          var at = raw.indexOf(key);
+          staticTextNodes.push({ node: node, key: key, before: raw.slice(0, at), after: raw.slice(at + key.length) });
+        }
+      }
+      var attrs = ['placeholder', 'aria-label', 'title'];
+      var all = document.querySelectorAll('*');
+      for (var i = 0; i < all.length; i++) {
+        for (var j = 0; j < attrs.length; j++) {
+          var val = all[i].getAttribute(attrs[j]);
+          if (val && Object.prototype.hasOwnProperty.call(I18N.en, val)) {
+            staticAttributes.push({ element: all[i], name: attrs[j], key: val });
+          }
+        }
+      }
+      staticLanguageReady = true;
+    }
+
+    function applyInterfaceLanguage() {
+      collectStaticText();
+      document.documentElement.lang = UI_LOCALES[currentLang] || 'zh-CN';
+      document.title = tr('考前设备自检');
+      for (var i = 0; i < staticTextNodes.length; i++) {
+        var rec = staticTextNodes[i];
+        rec.node.nodeValue = rec.before + tr(rec.key) + rec.after;
+      }
+      for (var j = 0; j < staticAttributes.length; j++) {
+        var a = staticAttributes[j];
+        a.element.setAttribute(a.name, tr(a.key));
+      }
+      var buttons = document.querySelectorAll('.language-switch button');
+      for (var k = 0; k < buttons.length; k++) {
+        var active = buttons[k].getAttribute('data-lang') === currentLang;
+        buttons[k].classList.toggle('is-active', active);
+        buttons[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+    }
+
+    function switchLanguage(lang) {
+      if (lang === currentLang || ['zh', 'en', 'ru'].indexOf(lang) < 0) return;
+      try { window.localStorage.setItem('examDeviceCheckLanguage', lang); } catch (_) {}
+      window.location.hash = 'lang=' + lang;
+      window.location.reload();
+    }
+
+
+    var $ = function (id) { return document.getElementById(id); };
+    var CHECK_KEYS = ['environment', 'camera', 'microphone', 'keyboard', 'pointer', 'speaker', 'network'];
+    var BADGE_IDS = {
+      environment: 'systemPill', camera: 'cameraPill', microphone: 'micPill',
+      keyboard: 'keyboardPill', pointer: 'pointerPill', speaker: 'micPill', network: 'networkPill'
+    };
+    var TARGET = 'Exam 2026';
+    var state = {};
+    var statusLabels = {};
+    var mediaToken = 0;
+    var stream = null;
+    var audioContext = null;
+    var analyser = null;
+    var audioFrame = 0;
+    var clockTimer = 0;
+    var fallbackCameraTimer = 0;
+    var networkToken = 0;
+    var reportTimer = 0;
+    var peakRaw = 0;
+    var peakDb = -60;
+    var keyCount = 0;
+    var clicks = 0;
+    var scrolls = 0;
+    var toneTimer = 0;
+    var startedAt = new Date();
+    var report = {};
+
+    function resetReport() {
+      report = {
+        startedAt: new Date().toISOString(),
+        environment: {}, camera: { granted: false, frames: 0, width: 0, height: 0, fps: 0 },
+        microphone: { granted: false, heard: false, db: -60, peakDb: -60 },
+        keyboard: { keys: 0, typed: 0, passed: false },
+        pointer: { clicks: 0, scrolls: 0, passed: false },
+        speaker: { played: false, confirmed: null },
+        network: { reachable: false, latencyMs: null }
+      };
+    }
+
+    function updateTitle() {
+      var cam = report.camera;
+      var mic = report.microphone;
+      var cameraText = cam.width ? cam.width + 'x' + cam.height + ',' + (cam.fps || 0) + 'fps' : 'pending';
+      var micText = mic.granted ? (mic.heard ? 'sound,' : 'waiting,') + mic.db.toFixed(1) + 'dBFS,peak=' + mic.peakDb.toFixed(1) : 'pending';
+      var title = 'EXAM DEVICE CHECK | camera=' + cameraText + ' | mic=' + micText +
+        ' | keyboard=' + state.keyboard + ',' + report.keyboard.keys +
+        ' | pointer=' + state.pointer + ',' + clicks + '/' + scrolls +
+        ' | speaker=' + state.speaker + ' | network=' + state.network + ',' + (report.network.latencyMs || '—') + 'ms' +
+        ' | ready=' + CHECK_KEYS.filter(function (k) { return state[k] === 'ok'; }).length + '/7';
+      document.title = title;
+    }
+
+    function publish(force) {
+      if (!force && reportTimer) return;
+      report.updatedAt = new Date().toISOString();
+      updateTitle();
+      if (!force) reportTimer = window.setTimeout(function () { reportTimer = 0; }, 380);
+    }
+
+    function setState(key, value, label) {
+      state[key] = value;
+      if (label) statusLabels[key] = sourceKey(label);
+      var chip = document.querySelector('[data-chip="' + key + '"]');
+      if (chip) chip.className = 'check-chip is-' + value;
+      if (key === 'speaker') {
+        var audioPill = $('micPill');
+        // The audio card pill reflects microphone first; speaker state remains visible in its own row.
+        if (state.microphone === 'ok') audioPill.className = 'pill is-ok';
+        audioPill.textContent = tr(statusLabels.microphone || sourceKey(label) || '检测中');
+        audioPill.className = 'pill is-' + state.microphone;
+        audioPill.textContent = tr(statusLabels.microphone || '检测中');
+      } else {
+        var badgeId = BADGE_IDS[key];
+        var badge = badgeId && $(badgeId);
+        if (badge) {
+          badge.className = 'pill is-' + value;
+          badge.textContent = tr(sourceKey(label) || ({
+            checking: '检测中', pending: '待操作', ok: '已通过', bad: '需处理'
+          })[value]);
+        }
+      }
+      updateOverall();
+      publish(true);
+    }
+
+    function updateOverall() {
+      var passed = CHECK_KEYS.filter(function (k) { return state[k] === 'ok'; }).length;
+      var failed = CHECK_KEYS.filter(function (k) { return state[k] === 'bad'; }).length;
+      var pending = CHECK_KEYS.filter(function (k) { return state[k] === 'pending' || state[k] === 'checking'; }).length;
+      $('ringNumber').textContent = passed + '/7';
+      $('ringValue').style.strokeDashoffset = String(106.82 * (1 - passed / 7));
+      var panel = $('overallPanel');
+      var text = $('overallText');
+      if (passed === 7) {
+        panel.className = 'overall is-ok';
+        text.textContent = tr('全部通过 · 设备已就绪');
+      } else if (failed > 0) {
+        panel.className = 'overall is-bad';
+        text.textContent = tr('{failed} 项需处理 · 已通过 {passed} 项', { failed: failed, passed: passed });
+      } else if (passed === 0) {
+        panel.className = 'overall';
+        text.textContent = tr('正在检查设备…');
+      } else {
+        panel.className = 'overall';
+        text.textContent = pending > 0
+          ? tr('已通过 {passed} 项 · 请继续完成检查', { passed: passed })
+          : tr('已通过 {passed} 项', { passed: passed });
+      }
+    }
+
+    /* ───────── Camera + microphone ───────── */
+    function friendlyError(error) {
+      var name = error && error.name ? error.name : 'Error';
+      if (name === 'NotAllowedError' || name === 'SecurityError') {
+        return { title: tr('设备访问被系统拒绝'), text: tr('请到 macOS“系统设置 → 隐私与安全性”中允许 Safe Exam Browser 使用摄像头与麦克风，然后点击“重新检测”。') };
+      }
+      if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+        return { title: tr('未找到可用设备'), text: tr('请确认摄像头和麦克风已连接或已启用。') };
+      }
+      if (name === 'NotReadableError' || name === 'TrackStartError') {
+        return { title: tr('设备暂时无法使用'), text: tr('设备可能正被其他应用占用。请关闭占用它的应用后重新检测。') };
+      }
+      return { title: tr('设备启动失败'), text: name + ' · ' + (error && error.message ? error.message : tr('未知错误')) };
+    }
+
+    function resetMediaUI() {
+      $('cameraView').className = 'camera-view';
+      $('cameraPreview').style.opacity = '';
+      $('cameraPreview').srcObject = null;
+      $('cameraOverlayName').textContent = tr('摄像头');
+      $('cameraOverlayRes').textContent = '— × —';
+      $('cameraErrorTitle').textContent = tr('摄像头未能启动');
+      $('cameraErrorText').textContent = tr('请检查 macOS 的摄像头权限。');
+      $('resolutionValue').textContent = '—';
+      $('fpsValue').textContent = '—';
+      $('cameraStateValue').textContent = tr('等待中');
+      $('statResolution').className = 'camera-stat';
+      $('statFps').className = 'camera-stat';
+      $('statCameraState').className = 'camera-stat';
+      $('audioCard').className = 'card audio-card';
+      $('dbValue').textContent = '—';
+      $('peakDbValue').textContent = '—';
+      $('dbFill').style.width = '0%';
+      $('dbPeakMark').style.left = '0%';
+      $('dbPeakMark').style.opacity = '0';
+      $('dbNote').textContent = tr('显示范围 −60 至 0 dBFS。dBFS 是数字输入电平，安静时较低、说话时升高；它不等同于经校准的声压级 dB SPL。');
+      $('speakerStatus').textContent = tr('播放一段轻提示音，确认能听见');
+      $('toneButtonText').textContent = tr('播放提示音');
+      $('playTone').className = 'tone-button';
+      $('speakerAnswer').className = 'speaker-answer';
+    }
+
+    function stopMedia() {
+      if (fallbackCameraTimer) { window.clearInterval(fallbackCameraTimer); fallbackCameraTimer = 0; }
+      if (audioFrame) { cancelAnimationFrame(audioFrame); audioFrame = 0; }
+      if (toneTimer) { window.clearTimeout(toneTimer); toneTimer = 0; }
+      if (stream) {
+        stream.getTracks().forEach(function (track) { try { track.stop(); } catch (_) {} });
+        stream = null;
+      }
+      if (audioContext) {
+        try { audioContext.close(); } catch (_) {}
+        audioContext = null;
+      }
+      analyser = null;
+    }
+
+    async function startMedia() {
+      mediaToken++;
+      var token = mediaToken;
+      stopMedia();
+      peakRaw = 0;
+      peakDb = -60;
+      resetMediaUI();
+      report.camera = { granted: false, frames: 0, width: 0, height: 0, fps: 0 };
+      report.microphone = { granted: false, heard: false, db: -60, peakDb: -60 };
+      setState('camera', 'checking', tr('检测中'));
+      setState('microphone', 'checking', tr('检测中'));
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        var unsupported = { name: 'UnsupportedError', message: tr('getUserMedia 不可用') };
+        showMediaError(unsupported);
+        return;
+      }
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }
+        });
+      } catch (error) {
+        if (token !== mediaToken) return;
+        showMediaError(error);
+        return;
+      }
+      if (token !== mediaToken) return;
+
+      var videoTrack = stream.getVideoTracks()[0] || null;
+      var audioTrack = stream.getAudioTracks()[0] || null;
+      if (videoTrack) startCamera(videoTrack, token);
+      else {
+        $('cameraView').className = 'camera-view is-error';
+        $('cameraErrorTitle').textContent = tr('没有可用的摄像头轨道');
+        $('cameraErrorText').textContent = tr('请确认摄像头工作正常，然后重新检测。');
+        $('cameraStateValue').textContent = tr('不可用');
+        setState('camera', 'bad', tr('未找到'));
+      }
+      if (audioTrack) startMicrophone(audioTrack, token);
+      else {
+        $('dbNote').textContent = tr('没有检测到麦克风输入轨道，请检查设备连接后重新检测。');
+        setState('microphone', 'bad', tr('未找到'));
+      }
+      publish(true);
+    }
+
+    function showMediaError(error) {
+      var friendly = friendlyError(error);
+      $('cameraView').className = 'camera-view is-error';
+      $('cameraErrorTitle').textContent = friendly.title;
+      $('cameraErrorText').textContent = friendly.text;
+      $('cameraStateValue').textContent = tr('不可用');
+      $('statCameraState').className = 'camera-stat';
+      $('audioCard').className = 'card audio-card';
+      $('dbNote').textContent = friendly.text;
+      $('speakerStatus').textContent = tr('无法完成扬声器测试：') + friendly.title;
+      $('playTone').disabled = true;
+      $('playTone').style.opacity = '.45';
+      setState('camera', 'bad', tr('需处理'));
+      setState('microphone', 'bad', tr('需处理'));
+      publish(true);
+    }
+
+    function startCamera(track, token) {
+      var preview = $('cameraPreview');
+      var label = track.label || tr('默认摄像头');
+      report.camera.granted = true;
+      report.camera.label = label;
+      $('cameraOverlayName').textContent = label;
+      $('statCameraState').className = 'camera-stat is-ok';
+      $('cameraStateValue').textContent = tr('正在采集');
+      preview.muted = true;
+      preview.srcObject = new MediaStream([track]);
+      var play = preview.play();
+      if (play && play.catch) play.catch(function () {});
+
+      var sampleStart = 0;
+      var sampleFrames = 0;
+      var lastDom = 0;
+      var live = false;
+
+      function onFrame(now) {
+        if (token !== mediaToken || !stream) return;
+        report.camera.frames++;
+        if (preview.videoWidth && preview.videoHeight) {
+          if (!sampleStart) { sampleStart = now; sampleFrames = 1; }
+          else sampleFrames++;
+          var elapsed = now - sampleStart;
+          if (elapsed >= 500) {
+            report.camera.fps = Math.round(sampleFrames * 10000 / elapsed) / 10;
+            sampleFrames = 0;
+            sampleStart = now;
+          }
+          var changed = preview.videoWidth !== report.camera.width || preview.videoHeight !== report.camera.height;
+          report.camera.width = preview.videoWidth;
+          report.camera.height = preview.videoHeight;
+          if (!live || changed) {
+            live = true;
+            $('cameraView').className = 'camera-view is-live';
+            $('statCameraState').className = 'camera-stat is-ok';
+            $('statResolution').className = 'camera-stat is-ok';
+            $('cameraStateValue').textContent = tr('实时');
+            setState('camera', 'ok', tr('已通过'));
+          }
+          if (changed || now - lastDom > 160) {
+            lastDom = now;
+            var resolution = preview.videoWidth + ' × ' + preview.videoHeight;
+            $('resolutionValue').textContent = resolution;
+            $('cameraOverlayRes').textContent = resolution;
+            $('fpsValue').innerHTML = (report.camera.fps || '—') + '<em>FPS</em>';
+            $('statFps').className = report.camera.fps ? 'camera-stat is-ok' : 'camera-stat';
+            publish(false);
+          }
+        }
+        if (preview.requestVideoFrameCallback) preview.requestVideoFrameCallback(onFrame);
+      }
+
+      if (preview.requestVideoFrameCallback) {
+        preview.requestVideoFrameCallback(onFrame);
+      } else {
+        fallbackCameraTimer = window.setInterval(function () {
+          if (token !== mediaToken) return;
+          onFrame(performance.now());
+        }, 33);
+      }
+    }
+
+    function setDbDisplay(db, peak) {
+      var clamped = Math.max(-60, Math.min(0, db));
+      function format(value) {
+        var rounded = Math.round(value * 10) / 10;
+        if (rounded === 0) return '0.0';
+        return (rounded < 0 ? '−' : '') + Math.abs(rounded).toFixed(1);
+      }
+      $('dbValue').textContent = format(clamped);
+      $('peakDbValue').textContent = peakRaw > .0005 ? format(Math.max(-60, peak)) : '—';
+      var percent = ((clamped + 60) / 60) * 100;
+      $('dbFill').style.width = percent.toFixed(1) + '%';
+      var peakPercent = ((Math.max(-60, Math.min(0, peak)) + 60) / 60) * 100;
+      $('dbPeakMark').style.left = peakPercent.toFixed(1) + '%';
+      $('dbPeakMark').style.opacity = peakRaw > .0005 ? '.75' : '0';
+    }
+
+    function startMicrophone(track, token) {
+      report.microphone.granted = true;
+      report.microphone.label = track.label || tr('麦克风');
+      $('audioCard').className = 'card audio-card';
+      setState('microphone', 'pending', tr('请说话'));
+      $('dbNote').textContent = tr('麦克风已打开。请自然地说“一、二、三”；数值上升并被标记为已捕获后即通过。dBFS 是相对数字电平，不是 dB SPL。');
+
+      try {
+        var AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) throw new Error('Web Audio API unavailable');
+        audioContext = new AudioCtor();
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = .68;
+        var source = audioContext.createMediaStreamSource(new MediaStream([track]));
+        source.connect(analyser);
+        if (audioContext.state === 'suspended') audioContext.resume().catch(function () {});
+        var samples = new Float32Array(analyser.fftSize);
+        var loudFrames = 0;
+        var lastPublish = 0;
+
+        function analyse(now) {
+          if (token !== mediaToken || !analyser) return;
+          analyser.getFloatTimeDomainData(samples);
+          var sum = 0;
+          var peak = 0;
+          for (var i = 0; i < samples.length; i++) {
+            var value = samples[i];
+            sum += value * value;
+            var absolute = Math.abs(value);
+            if (absolute > peak) peak = absolute;
+          }
+          var rms = Math.sqrt(sum / samples.length);
+          var db = 20 * Math.log10(Math.max(rms, .000001));
+          if (peak > peakRaw) peakRaw = peak;
+          var currentPeakDb = 20 * Math.log10(Math.max(peakRaw, .000001));
+          if (currentPeakDb > peakDb) peakDb = currentPeakDb;
+          report.microphone.db = Math.round(Math.max(-60, db) * 10) / 10;
+          report.microphone.peakDb = Math.round(Math.max(-60, peakDb) * 10) / 10;
+          report.microphone.rms = Math.round(rms * 10000) / 10000;
+          report.microphone.peak = Math.round(peakRaw * 10000) / 10000;
+          setDbDisplay(db, peakDb);
+
+          if (peak > .02) loudFrames = Math.min(10, loudFrames + 1);
+          else loudFrames = Math.max(0, loudFrames - 1);
+
+          if (loudFrames >= 2 && !report.microphone.heard) {
+            report.microphone.heard = true;
+            $('audioCard').className = 'card audio-card is-heard';
+            $('dbNote').textContent = tr('已捕获到清晰声音，麦克风工作正常。继续说话时，分贝数值、色条与峰值会持续变化。dBFS 不是声压级 dB SPL。');
+            setState('microphone', 'ok', tr('声音正常'));
+            publish(true);
+          }
+          if (now - lastPublish > 420) {
+            lastPublish = now;
+            publish(false);
+          }
+          audioFrame = requestAnimationFrame(analyse);
+        }
+        audioFrame = requestAnimationFrame(analyse);
+      } catch (error) {
+        $('audioCard').className = 'card audio-card';
+        $('dbNote').textContent = tr('麦克风已授权，但音量分析未能启动：') + (error.message || error.name);
+        setState('microphone', 'bad', tr('分析失败'));
+      }
+    }
+
+    /* ───────── Speaker test ───────── */
+    async function playTestTone() {
+      if (!audioContext) return;
+      if (toneTimer) { window.clearTimeout(toneTimer); toneTimer = 0; }
+      try {
+        if (audioContext.state === 'suspended') await audioContext.resume();
+        var oscillator = audioContext.createOscillator();
+        var gain = audioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = 587.33;
+        gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.055, audioContext.currentTime + .06);
+        gain.gain.setValueAtTime(.055, audioContext.currentTime + 1.35);
+        gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + 1.72);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 1.75);
+        $('playTone').className = 'tone-button is-playing';
+        $('toneButtonText').textContent = tr('正在播放…');
+        $('speakerStatus').textContent = tr('正在播放 587 Hz 轻提示音');
+        $('speakerAnswer').className = 'speaker-answer';
+        report.speaker = { played: true, confirmed: null };
+        setState('speaker', 'pending', tr('待确认'));
+        toneTimer = window.setTimeout(function () {
+          $('playTone').className = 'tone-button';
+          $('toneButtonText').textContent = tr('再听一次');
+          $('speakerStatus').textContent = tr('提示音播放完毕，请确认是否听到');
+          $('speakerAnswer').className = 'speaker-answer is-visible';
+          toneTimer = 0;
+        }, 1780);
+      } catch (error) {
+        $('speakerStatus').textContent = tr('提示音播放失败：') + (error.message || error.name);
+        report.speaker = { played: false, confirmed: false };
+        setState('speaker', 'bad', tr('播放失败'));
+      }
+    }
+
+    function confirmSpeaker(heard) {
+      report.speaker.confirmed = heard;
+      if (heard) {
+        $('speakerStatus').textContent = tr('已确认听到提示音，输出正常');
+        setState('speaker', 'ok', tr('输出正常'));
+      } else {
+        $('speakerStatus').textContent = tr('未听到：请调高系统音量、取消静音并检查输出设备');
+        setState('speaker', 'bad', tr('请检查音量'));
+      }
+      $('speakerAnswer').className = 'speaker-answer';
+    }
+
+    /* ───────── System environment ───────── */
+    function measureRefreshRate(done) {
+      var samples = [];
+      var start = 0;
+      var previous = 0;
+      function step(now) {
+        if (!start) { start = now; previous = now; requestAnimationFrame(step); return; }
+        var delta = now - previous;
+        previous = now;
+        if (delta > 2 && delta < 65) samples.push(delta);
+        if (now - start < 1100) { requestAnimationFrame(step); return; }
+        samples.sort(function (a, b) { return a - b; });
+        var median = samples.length ? samples[Math.floor(samples.length / 2)] : 0;
+        var hz = median ? Math.round(1000 / median) : 0;
+        done(hz);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function startEnvironment() {
+      var ua = navigator.userAgent || '';
+      var platform = navigator.platform || tr('未知平台');
+      if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) platform = 'macOS · ' + platform;
+      else if (/Win/i.test(platform)) platform = 'Windows · ' + platform;
+      var engine = 'WebKit';
+      var version = ua.match(/Version\/([\d.]+)/);
+      if (version) engine = 'WebKit · Safari ' + version[1];
+      else if (/Edg\//.test(ua)) engine = 'Chromium · Edge';
+      else if (/Chrome\//.test(ua)) engine = 'Chromium · Chrome';
+      else if (/Firefox\//.test(ua)) engine = 'Gecko · Firefox';
+      $('platformValue').textContent = platform;
+      $('engineValue').textContent = engine;
+      $('displayValue').textContent = screen.width + ' × ' + screen.height + ' · ' + (window.devicePixelRatio || 1) + '× · ' + screen.colorDepth + ' bit';
+      report.environment = {
+        userAgent: ua, platform: platform, engine: engine,
+        screen: screen.width + 'x' + screen.height, pixelRatio: window.devicePixelRatio || 1,
+        colorDepth: screen.colorDepth, language: navigator.language || ''
+      };
+      measureRefreshRate(function (hz) {
+        report.environment.refreshHz = hz;
+        $('refreshValue').textContent = hz ? hz + ' Hz' : tr('无法估算');
+      });
+      var formatter = new Intl.DateTimeFormat(uiLocale(), { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      function tickClock() {
+        var now = new Date();
+        $('clockValue').textContent = formatter.format(now).replace(/\//g, '/');
+        report.environment.localTime = now.toString();
+      }
+      tickClock();
+      if (clockTimer) window.clearInterval(clockTimer);
+      clockTimer = window.setInterval(tickClock, 1000);
+      var usable = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext));
+      $('systemFootText').textContent = usable ? tr('媒体接口与页面脚本工作正常') : tr('部分媒体接口不可用');
+      setState('environment', usable ? 'ok' : 'bad', usable ? tr('环境正常') : tr('环境受限'));
+      publish(true);
+    }
+
+    /* ───────── Keyboard ───────── */
+    function buildTarget() {
+      var holder = $('targetWord');
+      holder.textContent = '';
+      for (var i = 0; i < TARGET.length; i++) {
+        var span = document.createElement('span');
+        span.className = 'target-char' + (TARGET[i] === ' ' ? ' space' : '');
+        span.textContent = TARGET[i] === ' ' ? tr('空格') : TARGET[i];
+        holder.appendChild(span);
+      }
+    }
+
+    function prettyKey(event) {
+      var key = event.key;
+      if (key === ' ') return 'Space';
+      if (key === 'Backspace') return 'Delete';
+      if (key === 'Escape') return 'Esc';
+      if (key === 'ArrowUp') return '↑';
+      if (key === 'ArrowDown') return '↓';
+      if (key === 'ArrowLeft') return '←';
+      if (key === 'ArrowRight') return '→';
+      if (key && key.length === 1) return key.toUpperCase();
+      return key || '—';
+    }
+
+    function updateTyping() {
+      var input = $('typeInput');
+      var typed = input.value;
+      var chars = $('targetWord').children;
+      var correct = 0;
+      var mismatch = false;
+      for (var i = 0; i < chars.length; i++) {
+        chars[i].className = 'target-char' + (TARGET[i] === ' ' ? ' space' : '');
+        if (i < typed.length) {
+          if (typed[i] === TARGET[i]) { chars[i].classList.add('done'); correct++; }
+          else { chars[i].classList.add('wrong'); mismatch = true; }
+        }
+      }
+      if (typed.length > TARGET.length) mismatch = true;
+      $('targetProgress').textContent = typed.length + ' / ' + TARGET.length;
+      report.keyboard.typed = typed.length;
+      input.classList.remove('is-ok', 'is-ok', 'is-wrong');
+      var feedback = $('typingFeedback');
+      var fbText = $('typingFeedbackText');
+      feedback.className = 'typing-feedback';
+      if (typed === TARGET) {
+        input.classList.add('is-ok');
+        feedback.classList.add('is-ok');
+        fbText.textContent = tr('输入完全正确。键盘按键与字符输入均正常。');
+        report.keyboard.passed = true;
+        setState('keyboard', 'ok', tr('输入正常'));
+      } else {
+        report.keyboard.passed = false;
+        if (mismatch) {
+          input.classList.add('is-wrong');
+          feedback.classList.add('is-wrong');
+          fbText.textContent = tr('有字符不匹配，请使用退格键修正；注意大小写，并确认中间按了一次空格键。');
+        } else if (typed.length > 0) {
+          fbText.textContent = tr('输入正确，请继续输入剩余的 {remaining} 个字符。', { remaining: TARGET.length - typed.length });
+        } else {
+          fbText.textContent = tr('请用键盘完整输入短句；“空格”处按一次普通空格键，可使用退格键修改。');
+        }
+        $('keyboardPill').textContent = typed.length ? tr('输入中') : tr('等待输入');
+        setState('keyboard', 'pending', typed.length ? tr('输入中') : tr('等待输入'));
+      }
+      publish(true);
+    }
+
+    function onKeyDown(event) {
+      if (!event.repeat) {
+        keyCount++;
+        report.keyboard.keys = keyCount;
+        $('keyCount').textContent = String(keyCount);
+      }
+      $('keycap').textContent = prettyKey(event);
+      $('keyCode').textContent = event.code || ('keyCode ' + event.keyCode);
+      $('keycap').classList.add('is-down');
+    }
+
+    function onKeyUp() {
+      $('keycap').classList.remove('is-down');
+    }
+
+    /* ───────── Pointer ───────── */
+    function pointerEvaluate() {
+      $('clickCount').textContent = String(clicks);
+      $('scrollCount').textContent = String(scrolls);
+      report.pointer.clicks = clicks;
+      report.pointer.scrolls = scrolls;
+      if (clicks >= 1 && scrolls >= 1) {
+        report.pointer.passed = true;
+        setState('pointer', 'ok', tr('操作正常'));
+      } else {
+        report.pointer.passed = false;
+        var label = clicks > 0 ? tr('请滚动') : scrolls > 0 ? tr('请点击') : tr('等待操作');
+        setState('pointer', 'pending', label);
+      }
+      publish(true);
+    }
+
+    /* ───────── Network ───────── */
+    async function checkNetwork() {
+      networkToken++;
+      var token = networkToken;
+      $('networkCard').className = 'card network-card is-checking';
+      $('latencyValue').textContent = '—';
+      $('networkResult').textContent = tr('正在连接…');
+      $('networkResult').className = '';
+      $('onlineValue').textContent = navigator.onLine ? tr('在线') : tr('离线');
+      $('onlineValue').className = navigator.onLine ? 'good' : 'bad';
+      report.network = { reachable: false, latencyMs: null };
+      setState('network', 'checking', tr('检测中'));
+      if (!navigator.onLine) {
+        $('networkCard').className = 'card network-card is-bad';
+        $('networkResult').textContent = tr('系统报告离线');
+        $('networkResult').className = 'bad';
+        setState('network', 'bad', tr('未连接'));
+        return;
+      }
+      var controller = new AbortController();
+      var timeout = window.setTimeout(function () { controller.abort(); }, 6500);
+      var start = performance.now();
+      try {
+        await fetch('https://exam1.urfu.ru/login/index.php?devicecheck=' + Date.now(), {
+          mode: 'no-cors', cache: 'no-store', redirect: 'follow', signal: controller.signal
+        });
+        window.clearTimeout(timeout);
+        if (token !== networkToken) return;
+        var latency = Math.max(1, Math.round(performance.now() - start));
+        report.network = { reachable: true, latencyMs: latency };
+        $('latencyValue').textContent = String(latency);
+        $('networkCard').className = 'card network-card';
+        $('networkResult').textContent = latency < 1200 ? tr('连接正常') : tr('可以访问，延迟较高');
+        $('networkResult').className = latency < 1200 ? 'good' : '';
+        setState('network', 'ok', tr('连接正常'));
+        publish(true);
+      } catch (error) {
+        window.clearTimeout(timeout);
+        if (token !== networkToken) return;
+        $('latencyValue').textContent = '—';
+        $('networkCard').className = 'card network-card is-bad';
+        $('networkResult').textContent = error && error.name === 'AbortError' ? tr('连接超时') : tr('无法访问');
+        $('networkResult').className = 'bad';
+        report.network = { reachable: false, latencyMs: null, error: error && error.name ? error.name : 'Error' };
+        setState('network', 'bad', tr('请检查网络'));
+        publish(true);
+      }
+    }
+
+    /* ───────── Reset and boot ───────── */
+    function resetAll() {
+      $('resetAll').classList.add('is-busy');
+      $('resetLabel').textContent = tr('检测中');
+      stopMedia();
+      resetReport();
+      state = {};
+      statusLabels = {};
+      for (var i = 0; i < CHECK_KEYS.length; i++) {
+        state[CHECK_KEYS[i]] = CHECK_KEYS[i] === 'keyboard' || CHECK_KEYS[i] === 'pointer' || CHECK_KEYS[i] === 'speaker' ? 'pending' : 'checking';
+      }
+      keyCount = 0; clicks = 0; scrolls = 0;
+      $('keyCount').textContent = '0'; $('clickCount').textContent = '0'; $('scrollCount').textContent = '0'; $('pointerCoord').textContent = '— , —';
+      $('keycap').textContent = '—'; $('keyCode').textContent = '—';
+      $('typeInput').value = '';
+      $('typeInput').disabled = false;
+      $('playTone').disabled = false;
+      $('playTone').style.opacity = '';
+      buildTarget();
+      updateTyping();
+      pointerEvaluate();
+      $('speakerAnswer').className = 'speaker-answer';
+      startEnvironment();
+      checkNetwork();
+      startMedia();
+      window.setTimeout(function () {
+        $('resetAll').classList.remove('is-busy');
+        $('resetLabel').textContent = tr('重新检测');
+      }, 900);
+    }
+
+    buildTarget();
+    $('typeInput').addEventListener('input', updateTyping);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', function () { $('focusValue').textContent = tr('后台'); $('focusValue').className = ''; });
+    window.addEventListener('focus', function () { $('focusValue').textContent = tr('前台运行'); $('focusValue').className = 'good'; });
+    window.addEventListener('online', checkNetwork);
+    window.addEventListener('offline', checkNetwork);
+
+    $('pointerPad').addEventListener('pointerdown', function (event) {
+      var pad = $('pointerPad');
+      var rect = pad.getBoundingClientRect();
+      clicks++;
+      $('pointerCoord').textContent = Math.round(event.clientX - rect.left) + ' , ' + Math.round(event.clientY - rect.top);
+      var ripple = document.createElement('span');
+      ripple.className = 'click-ripple';
+      ripple.style.left = (event.clientX - rect.left) + 'px';
+      ripple.style.top = (event.clientY - rect.top) + 'px';
+      pad.appendChild(ripple);
+      window.setTimeout(function () { if (ripple.parentNode) ripple.parentNode.removeChild(ripple); }, 480);
+      pointerEvaluate();
+    });
+    $('pointerPad').addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'mouse') {
+        var rect = $('pointerPad').getBoundingClientRect();
+        if (clicks === 0 && scrolls === 0) $('pointerCoord').textContent = Math.round(event.clientX - rect.left) + ' , ' + Math.round(event.clientY - rect.top);
+      }
+    });
+    $('pointerPad').addEventListener('wheel', function () { scrolls++; pointerEvaluate(); }, { passive: true });
+
+    $('clearInput').addEventListener('click', function () { $('typeInput').value = ''; $('typeInput').focus(); updateTyping(); });
+    $('resetAll').addEventListener('click', resetAll);
+    $('retryNetwork').addEventListener('click', checkNetwork);
+    $('playTone').addEventListener('click', playTestTone);
+    $('heardYes').addEventListener('click', function () { confirmSpeaker(true); });
+    $('heardNo').addEventListener('click', function () { confirmSpeaker(false); });
+
+    applyInterfaceLanguage();
+    var languageButtons = document.querySelectorAll('.language-switch button');
+    for (var lb = 0; lb < languageButtons.length; lb++) {
+      languageButtons[lb].addEventListener('click', function () { switchLanguage(this.getAttribute('data-lang')); });
+    }
+
+    resetReport();
+    for (var k = 0; k < CHECK_KEYS.length; k++) state[CHECK_KEYS[k]] = CHECK_KEYS[k] === 'keyboard' || CHECK_KEYS[k] === 'pointer' || CHECK_KEYS[k] === 'speaker' ? 'pending' : 'checking';
+    resetAll();
+  </script>
+</body>
+</html>
